@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweets & Snacks Expo 2026 — Luminize</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a12;--surface:#0c1220;--surface2:#101828;--border:#1e2d45;--text:#e2eaf4;--muted:#5a7a9a;--purple:#7c3aed;--purple-light:#a78bfa;--teal:#00c2b8;--teal-light:#5eeee8;--gold:#f0b429}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;min-height:100vh}
+.header{background:linear-gradient(135deg,#080d18,#0e1a2e);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 4px 24px rgba(0,0,0,.4)}
+.header-left{display:flex;align-items:center;gap:16px}
+.expo-title{font-family:'Bebas Neue';font-size:22px;letter-spacing:2px;background:linear-gradient(90deg,var(--purple-light),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header-right{display:flex;align-items:center;gap:12px}
+.filter-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:65px;z-index:99}
+.search-input{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:6px;font-family:'Sora';font-size:12px;width:200px;outline:none;transition:border-color .15s}
+.search-input:focus{border-color:var(--purple)}
+.filter-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:5px 12px;border-radius:5px;font-family:'Sora';font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;letter-spacing:.3px}
+.filter-btn:hover{border-color:var(--teal);color:var(--teal)}
+.filter-btn.active{background:rgba(0,194,184,.1);border-color:var(--teal);color:var(--teal)}
+.filter-sep{width:1px;height:20px;background:var(--border);margin:0 4px}
+.tier-btn{background:var(--surface2);border:1px solid var(--border);padding:5px 10px;border-radius:5px;font-family:'Sora';font-size:11px;font-weight:700;cursor:pointer;transition:all .15s}
+.tier-btn-1{color:var(--purple-light)}.tier-btn-1.active{background:rgba(167,139,250,.12);border-color:var(--purple-light)}
+.tier-btn-2{color:var(--teal)}.tier-btn-2.active{background:rgba(0,194,184,.12);border-color:var(--teal)}
+.tier-btn-3{color:#3b9eff}.tier-btn-3.active{background:rgba(59,158,255,.12);border-color:#3b9eff}
+.tier-btn-4{color:var(--text)}.tier-btn-4.active{background:rgba(226,234,244,.08);border-color:var(--text)}
+.sort-select{background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:5px;font-family:'Sora';font-size:11px;cursor:pointer;outline:none;margin-left:auto}
+.table-wrap{overflow-x:auto;padding:0 24px 40px}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+thead th{background:var(--surface);padding:10px 12px;font-family:'Bebas Neue';font-size:12px;letter-spacing:1.5px;color:var(--muted);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;user-select:none}
+tbody tr{border-bottom:1px solid rgba(30,45,69,.6);transition:background .12s;animation:fadeIn .3s ease both}
+tbody tr:hover{background:rgba(0,120,200,.07);box-shadow:inset 3px 0 0 var(--teal)}
+tbody tr.visited-row{opacity:.5}
+tbody td{padding:10px 12px;vertical-align:top}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.check-btn{width:16px;height:16px;border-radius:3px;border:2px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;transition:all .15s;padding:0}
+.check-btn.checked{background:linear-gradient(135deg,var(--purple),var(--teal));border-color:transparent;box-shadow:0 0 8px rgba(124,58,237,.4)}
+.brand-name{font-family:'Sora';font-size:15px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.brand-category{font-size:11px;color:var(--muted);margin-top:2px}
+.tier-badge{font-family:'Bebas Neue';font-size:11px;letter-spacing:1px;padding:1px 6px;border-radius:3px}
+.tier-1{background:rgba(167,139,250,.15);color:var(--purple-light);border:1px solid rgba(167,139,250,.3)}
+.tier-2{background:rgba(0,194,184,.12);color:var(--teal);border:1px solid rgba(0,194,184,.3)}
+.tier-3{background:rgba(59,158,255,.12);color:#3b9eff;border:1px solid rgba(59,158,255,.3)}
+.tier-4{background:rgba(226,234,244,.08);color:var(--text);border:1px solid rgba(226,234,244,.2)}
+.booth-badge{font-family:'Sora';font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;background:rgba(0,194,184,.07);border:1px solid rgba(94,238,232,.2);color:#e0fffe}
+.revenue{font-family:'Sora';font-size:13px;font-weight:600;color:var(--teal-light);letter-spacing:-.3px}
+.revenue.na{color:var(--muted);font-size:11px}
+.dom-seller{font-family:'Sora';font-size:11px;font-weight:500;line-height:1.4}
+.ds-name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.ds-tag{display:inline-block;font-size:10px;font-weight:600;padding:1px 6px;border-radius:3px;margin-top:2px;letter-spacing:.3px}
+.ds-tag.is-brand{background:rgba(0,194,184,.12);color:var(--teal);border:1px solid rgba(0,194,184,.3)}
+.ds-tag.is-amazon{background:rgba(240,180,41,.12);color:var(--gold);border:1px solid rgba(240,180,41,.3)}
+.ds-tag.is-third{background:rgba(59,158,255,.12);color:#3b9eff;border:1px solid rgba(59,158,255,.3)}
+.ds-tag.is-luminize{background:rgba(124,58,237,.15);color:var(--purple-light);border:1px solid rgba(124,58,237,.3)}
+.meeting-cell{display:flex;flex-direction:column;gap:4px}
+.meeting-input{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:4px;font-family:'Sora';font-size:11px;outline:none;transition:border-color .15s;width:150px}
+.meeting-input:focus{border-color:var(--teal)}
+input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.5)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface);border:1px solid var(--teal);color:var(--teal);padding:10px 18px;border-radius:7px;font-family:'Sora';font-size:12px;font-weight:600;opacity:0;transform:translateY(8px);transition:all .25s;z-index:200;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.brief-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:briefPulse 1.2s ease-in-out infinite}
+.brief-dot:nth-child(2){animation-delay:.2s;background:#a78bfa}
+.brief-dot:nth-child(3){animation-delay:.4s;background:#3b9eff}
+@keyframes briefPulse{0%,80%,100%{transform:scale(.7);opacity:.4}40%{transform:scale(1);opacity:1}}
+.brief-section{margin-bottom:18px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.brief-section-header{padding:10px 16px;font-family:'Bebas Neue';font-size:13px;letter-spacing:1.5px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.brief-section-header.purple{background:rgba(124,58,237,.12);color:#a78bfa}
+.brief-section-header.teal{background:rgba(0,194,184,.1);color:var(--teal)}
+.brief-section-header.blue{background:rgba(59,158,255,.1);color:#3b9eff}
+.brief-section-header.gold{background:rgba(240,180,41,.1);color:var(--gold)}
+.brief-section-body{padding:14px 16px;font-size:12.5px;line-height:1.75;color:var(--text)}
+.brief-section-body ul{margin:0;padding-left:16px}
+.brief-section-body li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABlCAYAAABp7kypAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAAsfklEQVR4nO29ebRlV33f+fjtfc9w75uqXs2SCqFZYhICHMdgesVOY2ew47YdTEJ7ddpT2r3s5ThJ01M6XiuddHu1CVPiEJuAY0MDJonjboxpDAYZJEAgBkkM1oBBaChJVfWm++49w97713/sc+6771WVVKCBKkq/te679w57fn97n733OaKqXNoUu63Z/vHOYZHzPO4CJPedvoDvPF34ID1Zkmc5+bufvvun8bP0LMjAmfp3SnHH9uKkZ3UyPI5RFc/y2cXHF8+CvI12gqucm4svHrCfBRk4N5CzLG7O8f7Cp4vrap8GigSU2L2gDZ42gOJovKK47mVQDI0PtD7tWzceVaWua2LcmigxRlSVC8VzucRdqATWpNokywqcdYQgGCOIQFNDlpHeNyAm/T9LAqgqIonrQwiICMZcOPxz4VzJd4gUZVDO4WxOjAYjggCPPVKTZxA9nD4Ja6stzgAR2gY21v3UKu8B7jm4//9CoUuck6HxNZkrqCoPaimLYXMEwcNb3/ou/b/f9W4AVlZPc+TIIX7xv/95fuzHXiVz87RsnDi8H8dZwEXkggD8kgdZZ98o3HvPmn7wAx/lnb/3Pr78pXsZlHOcWj/FgT17CLGmqjb50b/11/jFX/z7vPRll4l1gID3HmvtFNS2bcl2yvbvEF3yII82J+TZgMzBiYcDr/vHv6Yf+ZNbWV2ZMBwsEUPiTh8aWj+mHFg2xyu89GUv5o1v+j+46aVHBEmcHGPEWgtcWCBf8jp5bm5AlsHDD9X81Kt/Wj/0wZs5fWoTK/P4JmM8EawsktlFYigYFMvMDfZw5xfv5g1veAuPnFgH0kSYtbCfNbyedjrPMKRCDPClOx/Wn/2ZX9I7v3g3G+sNC3N7QTOEjIXhLjY2NzGSk9mS06fW0OgQcj53+5088MBDWtd1Os2ke10BjOBjOHvEVM/x2v52x3dxm6v3rdDFD/K2UYEE8NarbpszxtLHkPxjAV/DP/u1t/CZT32FzC5hzZC2VYwxGAutH1PkQtOOsM5QFAWqBo0ZDz3wGB/58McoigIfFOsyIkIA6tCAEWIHzPSadOa6I9AAbfpfZ6585mLTTNRAINDi8YQzb/tx6OIH+ZyUhivPHHWTOK2qGgCssYABhTe98b16+2e+zHgzEEOGkRxnM0SEEFrAp3NJD4EBdaAZaM4dd3wZH8BaIfYuFVC4HINiOUtovN/JkGKOnfEWI4TQ/UyPoJj0ZefamR4yVSTqeSF98Yc1zxjBft5uxaHz3ND6mrIsiBFUwRrh//vjz+jvvOOd3P/AQwyLRUQE1bgtsGHtuUKbCljuuecbBA/WgAlgDJ1bZRIHStx+nQIBCJjEuTYgRDIyrIDtT72TVRWMCBGTQPOkExVPPEQXP8hnpS2g29CgquSuoGk8eebY3IS6jrzhX/4m37z/BLkdMhjM0TQtIQRC9ICSZXabMQUkxQsdCIYQpBOrYIU0t1qFvP9HtgE8e3WeyIQGg8HgsRjQmYmk3Z8YO32ffl4xiHDecvi7AOQdKUClG8wUnsqsxUcPgHPpdgclvOkNv6ef++xXEUqyfEDbROqqRSS5QGLA2hmQe3CnI5s42ZocwxbDbg18BCOo6FT6CpLEt4INYK1BpSAQE8DdfgiEDkSHAC6JcomdFIDCzd7r49NFDnJvpswA3G9nbt4Zx9r6GkuLeyDCJz5+n777XX9AaHOMZKCOpvWIWPI8ByIh+BS1OiP7NAsylGWZuMqSRCjdewGVSOgMMWCqU6UXxQGCUYIxtBg8aS55ki0mQE4CyRiwmD7Ils7Zi/cnoIsc5J5mgN5GhtgN8dhiboYaxiP4F//76zl9ssY3GdaUGGMxIhiXEhPJ4IrEqFibdVxszvIbyrXXXIntRlFdF+IkgInEbqalv7a7HjCyZU8VxtLA9NWSAOznqQBDYIGO+zsNgINwzvveTt8lIJ+bDJaqbiiLAhT+9b/6Hf785+5iY02YH+6haTzGWEQU1YD3AdXYRasMIer0TFvUCWDx3PjiGxADVZMMPCR5SnVTU+YlSUgbQgdwDXgBbxOYpzbR01XNA5PTPDJZZRxabJ4xPxgyyAues+cgy8AhkF22s7OUqVuWJsPjA33Rg9y0DXmWA8lqTpxIx12J+8rCEQN86pN36X843x8yGUecnUOjxUgygjvxLqKISZY1JE6uJjVZ5jDGIKLUdYOxwv79u7j2usvxGsgKoQpjnM2xQJEViApEh1UIBmoDq8B9Ab3roYf4xulTPHLiNBsmcLIIjPOIcYIzQrlicBHmH/oaVyzu5RXHLtcXmUz2W4iTisI5IoHiUuDkPMtpfYvGmPTpFGglBnC50DbJxfmtf/vveeThVYp8jqZypEnweCU+KSZdlkPatsXaDB9qsgzERI4e289Nz7tanEkhD0OvI206rTFMGkUGwgg4ezPox+7+Krd980s8SkDnF3BuwMhmPFa21IXirFCIMFCDjfCoiZwenWb9ay3r+47oDy4ty+5BCbScb2T8Igc5zeIYoCjSrYQYUnRKBGsSVzsPb3/bB/Tmj97GqdMj5oq9lGVJXdUY0w/BNNa0jXwbyPMMVaVta6yLWBcZba7w/a/8SQbDNNQmKqXJITrq2qPOEQyMB8JXNhq99e67+cJDD/DNZsyGNdRFAcGQY6kFagUfFUeX01ZDEKG2UMfI5PRJXO25LC/1psFQCh9SUOc83KiLHGQAQ56XgBKjJ2qLlYJk3iYj57OffVj/r1//VzSVpcwWaduAs4EQ25RIkHNzMqQ0onMOH2qMVRq/wa7lkr/5Iz/E/HwBeHwDLk/DaQeOMXAC9AOf/yp3nXyUux49wakQYXEOO78A1hGD4KNBEZwajCp5NJ1xbggGvDjcYs7YWu6ebHLrg1/n+JXXM3RFKlfJ7BO6URc9yMF3IcUY8KEhzzIgUscdYCnbqBLMY0+bOd+7k7v/wJqWc/zyQ6zCjnIhb/lkzL5cVPF67g3rtQrNeKfHYFc9y3aaNWpJcbiBTj8emxe/JZCN1AEzc1gN2cHiKQzanIfFz6Ycqp27d3cYnW4Jzb8b7xr27u9u4+ftUX3c+OFdvPpP5MXyXpjY/B87fBOF3Ku3MoGQJ/7ZSYHj4lZ1lBjrJt2FkLovqEV2Bw7gqeoBbEDVYAkB3zGaZJdY4pYFMTEuEZA1cAgFHjwCdkaxvqZkPzU0A0YVTDYjXrGTJAJK41bX8C3hYJPvFkXaGo0B5qM8WJhp7C4JH7Q8RGAQdaxNopKRVGqKYJN8AIKuEZ2mgSQWYuBJQmCIe4MBxJSwH/suwP4XD6WJl6cKj7TnE0cMWz68+bqZbh+OwEA0tNLilsEVFn6sW17MKlx7bN5wOenN/V+4TjXWuHRG9YWJM/bLiX3SgA4lFPq3/buvjKNzM3zyW3tF5xWqJdEuLBIJn3BF8QivhPRbHlAG8E7e8Q/Yc2IjdNXJeSAAAAABJRU5ErkJggg==" style="width:36px;height:36px;object-fit:contain;filter:brightness(1.4) drop-shadow(0 0 6px rgba(0,194,184,0.6));">
+    <span style="font-family:'Bebas Neue';font-size:22px;letter-spacing:3px;color:var(--text)">LUMINIZE</span>
+    <span style="width:1px;height:28px;background:var(--border);display:block;margin:0 4px"></span>
+    <span class="expo-title">SWEETS &amp; SNACKS EXPO 2026</span>
+  </div>
+  <div class="header-right">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="text-align:right">
+        <div style="font-family:'Bebas Neue';font-size:24px;letter-spacing:1px;line-height:1;background:linear-gradient(90deg,var(--purple-light),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;"><span id="visitedCount">0</span><span style="font-size:14px;opacity:.5"> / 22</span></div>
+        <div style="font-family:'Bebas Neue';font-size:18px;letter-spacing:2px;color:var(--muted);margin-top:2px"><span id="progressPct">0%</span> <span style="font-size:12px">COMPLETE</span></div>
+      </div>
+      <div style="position:relative;width:38px;height:38px;flex-shrink:0">
+        <svg width="38" height="38" style="transform:rotate(-90deg)">
+          <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#00c2b8"/></linearGradient></defs>
+          <circle cx="19" cy="19" r="15" fill="none" stroke="#1e2d45" stroke-width="3"/>
+          <circle id="progressRing" cx="19" cy="19" r="15" fill="none" stroke="url(#ringGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25" style="transition:stroke-dashoffset .4s ease"/>
+        </svg>
+      </div>
+    </div>
+    <button onclick="showApiKeyModal()" title="Set API Key" style="background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:'Sora';font-size:11px;font-weight:700;padding:6px 12px;border-radius:6px;cursor:pointer;transition:all .2s;">🔑</button>
+    <button onclick="openAddBrand()" style="background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(0,194,184,.15));border:1px solid rgba(124,58,237,.4);color:var(--purple-light);font-family:'Sora';font-size:11px;font-weight:700;padding:6px 18px;border-radius:6px;cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;transition:all .2s;">+ Brand</button>
+    <button onclick="exportCSV()" style="background:linear-gradient(135deg,rgba(0,194,184,.15),rgba(0,194,184,.08));border:1px solid rgba(0,194,184,.4);color:var(--teal);font-family:'Sora';font-size:11px;font-weight:700;padding:6px 18px;border-radius:6px;cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;transition:all .2s;">Export</button>
+    <button onclick="saveData()" style="background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(0,194,184,.15));border:1px solid rgba(124,58,237,.5);color:var(--purple-light);font-family:'Sora';font-size:11px;font-weight:700;padding:6px 18px;border-radius:6px;cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;transition:all .2s;">Save</button>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <input class="search-input" id="searchInput" placeholder="🔍 Search brands..." oninput="renderTable()">
+  <div class="filter-sep"></div>
+  <button class="filter-btn active" id="btn-all" onclick="setVisitFilter('all',this)">All</button>
+  <button class="filter-btn" id="btn-unvisited" onclick="setVisitFilter('unvisited',this)">Unvisited</button>
+  <button class="filter-btn" id="btn-visited" onclick="setVisitFilter('visited',this)">Visited</button>
+  <button class="filter-btn" id="btn-starred" onclick="setVisitFilter('starred',this)" style="color:#f0b429;border-color:rgba(240,180,41,.4)">★ Priority</button>
+  <div class="filter-sep"></div>
+  <button class="tier-btn tier-btn-1" id="tier-btn-1" onclick="setTierFilter(1,this)">T1</button>
+  <button class="tier-btn tier-btn-2" id="tier-btn-2" onclick="setTierFilter(2,this)">T2</button>
+  <button class="tier-btn tier-btn-3" id="tier-btn-3" onclick="setTierFilter(3,this)">T3</button>
+  <button class="tier-btn tier-btn-4" id="tier-btn-4" onclick="setTierFilter(4,this)">T4</button>
+  <div class="filter-sep"></div>
+  <button class="filter-btn" id="seller-btn-amazon" onclick="setSellerFilter('amazon',this)" style="color:var(--gold);border-color:rgba(240,180,41,.3)">Amazon</button>
+  <button class="filter-btn" id="seller-btn-brand" onclick="setSellerFilter('brand',this)" style="color:var(--teal);border-color:rgba(0,194,184,.3)">Brand Direct</button>
+  <button class="filter-btn" id="seller-btn-3p" onclick="setSellerFilter('3p',this)" style="color:#3b9eff;border-color:rgba(59,158,255,.3)">3P Seller</button>
+  <select class="sort-select" id="sortSelect" onchange="renderTable()">
+    <option value="revenue_desc">Revenue ↓</option>
+    <option value="alpha">A–Z</option>
+    <option value="revenue_asc">Revenue ↑</option>
+    <option value="tier">By Tier</option>
+    <option value="route">📍 Route</option>
+  </select>
+</div>
+
+<div class="table-wrap" id="tableWrap">
+  <div id="resultsCountBar" style="display:flex;align-items:center;gap:10px;margin-top:16px;margin-bottom:4px;">
+    <span id="resultsCount" style="font-family:'Bebas Neue';font-size:20px;letter-spacing:2px;background:linear-gradient(90deg,var(--purple-light),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">22 BRANDS</span>
+    <span style="height:1px;flex:1;background:linear-gradient(90deg,rgba(124,58,237,.3),transparent);"></span>
+  </div>
+  <table>
+    <thead><tr>
+      <th></th><th>Brand</th><th>Pre-Show Notes</th><th>12-Month Rev.</th><th>Dominant Seller</th><th>Meeting</th><th>Visit Log</th>
+    </tr></thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+
+<div id="savedToast" class="toast">✓ Saved</div>
+
+<!-- Briefing Modal -->
+<div id="briefingModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;width:90%;max-width:720px;max-height:88vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(124,58,237,.25)">
+    <div style="padding:20px 24px 0;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(0,194,184,.05))">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:14px">
+        <div>
+          <div id="briefingBrandName" style="font-family:'Bebas Neue';font-size:26px;color:var(--text);letter-spacing:1px;line-height:1"></div>
+          <div id="briefingMeta" style="font-size:11px;color:var(--muted);margin-top:5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"></div>
+        </div>
+        <button onclick="closeBriefing()" style="background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);width:30px;height:30px;border-radius:6px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0">✕</button>
+      </div>
+      <div style="display:flex;gap:0">
+        <button id="tabBriefing" onclick="switchTab('briefing')" style="font-family:'Sora';font-size:12px;font-weight:600;padding:8px 20px;border:none;border-bottom:2px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer;letter-spacing:.3px">Booth Briefing</button>
+        <button id="tabAnalytics" onclick="switchTab('analytics')" style="font-family:'Sora';font-size:12px;font-weight:600;padding:8px 20px;border:none;border-bottom:2px solid transparent;background:transparent;color:var(--muted);cursor:pointer;letter-spacing:.3px">SmartScout</button>
+      </div>
+    </div>
+    <div id="briefingBody" style="overflow-y:auto;padding:24px;flex:1">
+      <div id="briefingGenerate" style="text-align:center;padding:40px 20px">
+        <div style="font-size:36px;margin-bottom:12px">⚡</div>
+        <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px">AI-Powered Booth Briefing</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:24px;line-height:1.6">Claude will generate gaps, challenges, competitor insights,<br>and tailored talking points for this brand.</div>
+        <button onclick="generateBriefing()" style="background:linear-gradient(135deg,var(--purple),var(--teal));border:none;color:#fff;font-family:'Sora';font-size:13px;font-weight:600;padding:11px 28px;border-radius:7px;cursor:pointer">Generate Briefing</button>
+      </div>
+      <div id="briefingLoading" style="display:none;text-align:center;padding:50px 20px">
+        <div style="display:inline-flex;gap:6px"><div class="brief-dot"></div><div class="brief-dot"></div><div class="brief-dot"></div></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:14px">Analyzing brand...</div>
+      </div>
+      <div id="briefingContent" style="display:none"></div>
+    </div>
+    <div id="analyticsBody" style="display:none;overflow-y:auto;padding:24px;flex:1">
+      <div id="analyticsContent"></div>
+    </div>
+    <div id="briefingFooter" style="padding:12px 24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;background:var(--surface2)">
+      <span style="font-size:10px;color:var(--muted);letter-spacing:.5px">POWERED BY CLAUDE AI</span>
+      <button id="regenBtn" onclick="regenerateBriefing()" style="display:none;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Sora';font-size:11px;padding:5px 12px;border-radius:5px;cursor:pointer">↻ Regenerate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Visit Modal -->
+<div id="visitModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;width:90%;max-width:480px;overflow:hidden;box-shadow:0 0 60px rgba(0,194,184,.15);">
+    <div style="padding:20px 24px 16px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(0,194,184,.08),rgba(124,58,237,.05));display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-family:'Bebas Neue';font-size:11px;letter-spacing:2px;color:var(--teal);margin-bottom:3px">Post-Visit Summary</div>
+        <div id="visitModalBrand" style="font-family:'Bebas Neue';font-size:22px;color:var(--text);letter-spacing:1px"></div>
+      </div>
+      <button onclick="closeVisitSummary()" style="background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);width:30px;height:30px;border-radius:6px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">✕</button>
+    </div>
+    <div style="padding:20px 24px;">
+      <div style="margin-bottom:18px">
+        <div style="font-family:'Bebas Neue';font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px">HOW DID IT GO?</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button onclick="selectOutcome('Hot Lead')" class="outcome-btn" data-outcome="Hot Lead" style="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#f87171;font-family:'Sora';font-size:12px;font-weight:600;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all .15s">🔥 Hot Lead</button>
+          <button onclick="selectOutcome('Follow Up')" class="outcome-btn" data-outcome="Follow Up" style="background:rgba(240,180,41,.12);border:1px solid rgba(240,180,41,.3);color:var(--gold);font-family:'Sora';font-size:12px;font-weight:600;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all .15s">👀 Follow Up</button>
+          <button onclick="selectOutcome('Interested')" class="outcome-btn" data-outcome="Interested" style="background:rgba(0,194,184,.12);border:1px solid rgba(0,194,184,.3);color:var(--teal);font-family:'Sora';font-size:12px;font-weight:600;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all .15s">✅ Interested</button>
+          <button onclick="selectOutcome('Not a Fit')" class="outcome-btn" data-outcome="Not a Fit" style="background:rgba(90,122,154,.12);border:1px solid rgba(90,122,154,.3);color:var(--muted);font-family:'Sora';font-size:12px;font-weight:600;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all .15s">⏭ Not a Fit</button>
+          <button onclick="selectOutcome('Not Interested')" class="outcome-btn" data-outcome="Not Interested" style="background:rgba(127,29,29,.12);border:1px solid rgba(127,29,29,.4);color:#fca5a5;font-family:'Sora';font-size:12px;font-weight:600;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all .15s">🚫 Not Interested</button>
+        </div>
+      </div>
+      <div style="margin-bottom:18px">
+        <div style="font-family:'Bebas Neue';font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px">CONTACT NAME</div>
+        <input id="visitContact" type="text" placeholder="Who did you speak with?" style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:6px;font-family:'Sora';font-size:12px;outline:none;" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+      <div style="margin-bottom:18px">
+        <div style="font-family:'Bebas Neue';font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px">CONTACT TITLE</div>
+        <input id="visitContactTitle" type="text" placeholder="e.g. VP of E-Commerce" style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:6px;font-family:'Sora';font-size:12px;outline:none;" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+      <div style="margin-bottom:20px">
+        <div style="font-family:'Bebas Neue';font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px">NOTES</div>
+        <textarea id="visitNotes" placeholder="Key takeaways, next steps, what they said..." style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:6px;font-family:'Sora';font-size:12px;outline:none;resize:vertical;min-height:80px;line-height:1.5;" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+      </div>
+      <button onclick="saveVisitSummary()" style="width:100%;background:linear-gradient(135deg,var(--purple),var(--teal));border:none;color:#fff;font-family:'Sora';font-size:13px;font-weight:700;padding:12px;border-radius:7px;cursor:pointer;">Save Summary</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Brand Modal -->
+<div id="addBrandModal" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;width:90%;max-width:480px;overflow:hidden;">
+    <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+      <div style="font-family:'Bebas Neue';font-size:22px;letter-spacing:2px;background:linear-gradient(135deg,var(--purple-light),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent">+ ADD BRAND</div>
+      <button onclick="closeAddBrand()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1">×</button>
+    </div>
+    <div style="padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div>
+        <label style="font-family:'Sora';font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px">Brand Name *</label>
+        <input id="ab-name" type="text" placeholder="e.g. Graco" style="width:100%;box-sizing:border-box;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:9px 12px;font-family:'Sora';font-size:13px;color:var(--text);outline:none" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <label style="font-family:'Sora';font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px">Booth #</label>
+          <input id="ab-booth" type="text" placeholder="e.g. 1234" style="width:100%;box-sizing:border-box;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:9px 12px;font-family:'Sora';font-size:13px;color:var(--text);outline:none" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+        <div>
+          <label style="font-family:'Sora';font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px">Category</label>
+          <select id="ab-category" style="width:100%;box-sizing:border-box;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:9px 12px;font-family:'Sora';font-size:13px;color:var(--text);outline:none">
+            <option value="Grocery &amp; Gourmet Food">Grocery &amp; Gourmet Food</option>
+            <option value="Toys & Games">Toys & Games</option>
+            <option value="Health & Household">Health</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label style="font-family:'Sora';font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px">Pre-Show Notes</label>
+        <textarea id="ab-notes" placeholder="Contact name, reason for meeting..." rows="3" style="width:100%;box-sizing:border-box;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:9px 12px;font-family:'Sora';font-size:13px;color:var(--text);outline:none;resize:vertical" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:4px">
+        <button onclick="closeAddBrand()" style="background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Sora';font-size:12px;font-weight:600;padding:9px 20px;border-radius:6px;cursor:pointer">Cancel</button>
+        <button onclick="saveNewBrand()" style="background:linear-gradient(135deg,var(--purple),var(--teal));border:none;color:#fff;font-family:'Sora';font-size:12px;font-weight:700;padding:9px 24px;border-radius:6px;cursor:pointer;letter-spacing:.5px">Add Brand</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── SmartScout data pulled from the spreadsheet ──
+const SS_DATA = {
+  "Lindt":{monthly_revenue:2280089.95,ttm_revenue:39883147.76,avg_price:26.34,avg_sellers:3.73,dominant_seller:"Amazon.com",dominant_seller_pct:78.338,avg_rating:4.34,total_reviews:153962,growth_1mo:-17.6,growth_12mo:37.1,product_count:366,in_stock_rate:55,buy_box_suppression:27,brand_score:"8.2",storefront_url:"https://www.amazon.com/stores/LindtSprungli/page/DA3CF6E2-5860-4E02-91AE-A8D928A5B685"},
+  "Built Bar":{monthly_revenue:2238036.01,ttm_revenue:24596903.86,avg_price:31.33,avg_sellers:2.32,dominant_seller:"Built Bar",dominant_seller_pct:98.271,avg_rating:4.39,total_reviews:15331,growth_1mo:-13.0,growth_12mo:-16.5,product_count:34,in_stock_rate:57,buy_box_suppression:8,brand_score:"8.8",storefront_url:"https://www.amazon.com/stores/BuiltBar/page/1C9F029E-A76F-4C28-892C-4F5F8394E100"},
+  "Lenny & Larry's":{monthly_revenue:1491098.49,ttm_revenue:18330794.94,avg_price:22.33,avg_sellers:2.65,dominant_seller:"Amazon.com",dominant_seller_pct:98.314,avg_rating:4.25,total_reviews:34262,growth_1mo:-2.7,growth_12mo:24.5,product_count:77,in_stock_rate:81,buy_box_suppression:4,brand_score:"7.8",storefront_url:"https://www.amazon.com/stores/LennyandLarrys/page/42465943-9F13-4FEC-A0FD-6D65873F8C9E"},
+  "That's it.":{monthly_revenue:1489648.18,ttm_revenue:19083122.77,avg_price:27.14,avg_sellers:1.99,dominant_seller:"That's it.",dominant_seller_pct:98.948,avg_rating:4.12,total_reviews:33362,growth_1mo:-3.3,growth_12mo:40.0,product_count:68,in_stock_rate:76,buy_box_suppression:13,brand_score:"7.9",storefront_url:null},
+  "Tillamook Country Smoker":{monthly_revenue:1421426.45,ttm_revenue:17301155.91,avg_price:21.88,avg_sellers:1.39,dominant_seller:"Amazon.com",dominant_seller_pct:99.163,avg_rating:4.23,total_reviews:77526,growth_1mo:-3.0,growth_12mo:46.7,product_count:106,in_stock_rate:87,buy_box_suppression:2,brand_score:"8.6",storefront_url:null},
+  "Russell Stover":{monthly_revenue:1255488.76,ttm_revenue:12429164.03,avg_price:25.44,avg_sellers:2.96,dominant_seller:"Amazon.com",dominant_seller_pct:67.493,avg_rating:4.30,total_reviews:45777,growth_1mo:10.0,growth_12mo:54.0,product_count:229,in_stock_rate:64,buy_box_suppression:14,brand_score:"8.1",storefront_url:"https://www.amazon.com/stores/RussellStover/page/29E3CB6B-4A5D-450A-A93F-5C7F0C00DA77"},
+  "Wilde Chips":{monthly_revenue:974026.79,ttm_revenue:12154281.52,avg_price:34.58,avg_sellers:3.66,dominant_seller:"Wilde Chips",dominant_seller_pct:97.026,avg_rating:4.36,total_reviews:7760,growth_1mo:10.9,growth_12mo:93.7,product_count:29,in_stock_rate:57,buy_box_suppression:36,brand_score:"7.8",storefront_url:"https://www.amazon.com/stores/WildeChips/page/062E9906-FE44-4F8E-ADDD-B1A9931EBA31"},
+  "UNREAL":{monthly_revenue:941160.31,ttm_revenue:13457509.09,avg_price:28.35,avg_sellers:3.65,dominant_seller:"Unreal Brands",dominant_seller_pct:37.368,avg_rating:4.39,total_reviews:26137,growth_1mo:14.0,growth_12mo:52.0,product_count:95,in_stock_rate:58,buy_box_suppression:30,brand_score:"7.5",storefront_url:"https://www.amazon.com/stores/UNREAL/page/B7298F65-D091-4DFE-81F8-2A7DBCC49AA5"},
+  "General Mills":{monthly_revenue:894153.15,ttm_revenue:11743400.47,avg_price:17.65,avg_sellers:1.79,dominant_seller:"Amazon.com",dominant_seller_pct:98.164,avg_rating:4.66,total_reviews:151405,growth_1mo:9.4,growth_12mo:37.0,product_count:130,in_stock_rate:73,buy_box_suppression:7,brand_score:"8.8",storefront_url:"https://www.amazon.com/stores/Cheerios/page/51105386-E584-427C-A0BF-EB7B6306A15C"},
+  "Spry":{monthly_revenue:766064.41,ttm_revenue:11097915.63,avg_price:24.79,avg_sellers:2.30,dominant_seller:"Xlear",dominant_seller_pct:98.377,avg_rating:4.47,total_reviews:30784,growth_1mo:-2.5,growth_12mo:26.7,product_count:179,in_stock_rate:71,buy_box_suppression:0,brand_score:"8.0",storefront_url:"https://www.amazon.com/stores/Spry/page/F4ABAA43-7768-4A3E-AD52-271EF593D693"},
+  "Righteous Felon":{monthly_revenue:596819.85,ttm_revenue:12589546.55,avg_price:37.36,avg_sellers:1.02,dominant_seller:"RTZN Brands",dominant_seller_pct:98.801,avg_rating:4.26,total_reviews:7269,growth_1mo:-20.1,growth_12mo:64.7,product_count:55,in_stock_rate:95,buy_box_suppression:1,brand_score:"8.0",storefront_url:"https://www.amazon.com/stores/RIGHTEOUSFELON/page/81CECAAE-593E-4AE5-AEDC-90F3C69AD0B2"},
+  "Crisp Power":{monthly_revenue:575551.90,ttm_revenue:6447738.22,avg_price:47.08,avg_sellers:1.47,dominant_seller:"CRISP POWER",dominant_seller_pct:100,avg_rating:3.79,total_reviews:4316,growth_1mo:3.1,growth_12mo:283.8,product_count:15,in_stock_rate:91,buy_box_suppression:0,brand_score:"8.0",storefront_url:"https://www.amazon.com/stores/CrispPower/page/17A936C6-25FF-4CB2-B671-67AB51CBCF3D"},
+  "SmartSweets":{monthly_revenue:510354.01,ttm_revenue:7313821.48,avg_price:23.41,avg_sellers:3.84,dominant_seller:"Amazon.com",dominant_seller_pct:91.232,avg_rating:4.13,total_reviews:31990,growth_1mo:23.2,growth_12mo:51.1,product_count:70,in_stock_rate:64,buy_box_suppression:21,brand_score:"7.5",storefront_url:null},
+  "Setton Farms":{monthly_revenue:472868.12,ttm_revenue:5359999.55,avg_price:27.22,avg_sellers:1.53,dominant_seller:"Amazon.com",dominant_seller_pct:91.987,avg_rating:4.35,total_reviews:14622,growth_1mo:1.3,growth_12mo:47.6,product_count:64,in_stock_rate:84,buy_box_suppression:3,brand_score:"7.7",storefront_url:"https://www.amazon.com/stores/SettonFarms/page/92C09363-70AB-4F5E-88EA-5D67BD114C9C"},
+  "Bendon":{monthly_revenue:386934.81,ttm_revenue:8271893.89,avg_price:10.74,avg_sellers:2.27,dominant_seller:"Decade West",dominant_seller_pct:21.745,avg_rating:4.58,total_reviews:40685,growth_1mo:3.7,growth_12mo:-13.9,product_count:239,in_stock_rate:90,buy_box_suppression:3,brand_score:"7.6",storefront_url:"https://www.amazon.com/stores/BendonInc/page/BD8E7A31-3FD8-47E2-9756-F3A9AD99A454"},
+  "Bobo's":{monthly_revenue:327778.55,ttm_revenue:5493969.47,avg_price:29.08,avg_sellers:4.24,dominant_seller:"BOBO'S",dominant_seller_pct:85.583,avg_rating:4.15,total_reviews:6856,growth_1mo:12.0,growth_12mo:1.8,product_count:79,in_stock_rate:55,buy_box_suppression:11,brand_score:"8.1",storefront_url:"https://www.amazon.com/stores/Bobos/page/AC29EDA7-6458-4212-AE98-D67C9BBAA1F1"},
+  "PEZ":{monthly_revenue:257943.59,ttm_revenue:4875219.83,avg_price:18.30,avg_sellers:2.57,dominant_seller:"Amazon.com",dominant_seller_pct:68.771,avg_rating:4.61,total_reviews:37380,growth_1mo:24.5,growth_12mo:15.2,product_count:84,in_stock_rate:84,buy_box_suppression:5,brand_score:"7.3",storefront_url:null},
+  "Candy Envy":{monthly_revenue:190892.80,ttm_revenue:4145226.24,avg_price:52.00,avg_sellers:1.48,dominant_seller:"Candy Envy",dominant_seller_pct:99.039,avg_rating:4.56,total_reviews:32982,growth_1mo:-14.8,growth_12mo:3.7,product_count:73,in_stock_rate:93,buy_box_suppression:0,brand_score:"8.1",storefront_url:"https://www.amazon.com/stores/CandyEnvy/page/DD408964-10F0-4F4A-B118-CB9945FC8D91"},
+  "Pork King Good":{monthly_revenue:190284.01,ttm_revenue:3005270.25,avg_price:21.75,avg_sellers:2.16,dominant_seller:"Pork King Good",dominant_seller_pct:91.818,avg_rating:4.23,total_reviews:27790,growth_1mo:-0.7,growth_12mo:-3.8,product_count:57,in_stock_rate:69,buy_box_suppression:24,brand_score:"8.2",storefront_url:"https://www.amazon.com/stores/PorkKingGood/page/233A4E16-F24C-4F81-A1D0-BDAEA33DE614"},
+  "Vermont Smoke and Cure":{monthly_revenue:144916.54,ttm_revenue:2597728.09,avg_price:41.75,avg_sellers:3.27,dominant_seller:"Vermont Smoke & Cure",dominant_seller_pct:47.66,avg_rating:4.31,total_reviews:9586,growth_1mo:-1.1,growth_12mo:-7.2,product_count:33,in_stock_rate:69,buy_box_suppression:12,brand_score:"7.9",storefront_url:"https://www.amazon.com/stores/VermontSmokeCure/page/C2B951D3-F645-453A-838A-EDC3A4F2A0D1"},
+  "Deep River Snacks":{monthly_revenue:107514.22,ttm_revenue:1882680.73,avg_price:33.30,avg_sellers:3.15,dominant_seller:"Amazon.com",dominant_seller_pct:62.861,avg_rating:4.42,total_reviews:10364,growth_1mo:-2.4,growth_12mo:-11.7,product_count:41,in_stock_rate:73,buy_box_suppression:7,brand_score:"7.4",storefront_url:"https://www.amazon.com/stores/DeepRiverSnacks/page/434E3E0B-D5D3-4ADE-A59F-467C64E2E2D8"},
+  "Wisconsin Cheese Company":{monthly_revenue:71481.65,ttm_revenue:2424752.13,avg_price:50.70,avg_sellers:1.00,dominant_seller:"Wisconsin's Best, LLC",dominant_seller_pct:100,avg_rating:4.38,total_reviews:7516,growth_1mo:-4.4,growth_12mo:-22.3,product_count:13,in_stock_rate:89,buy_box_suppression:1,brand_score:"8.3",storefront_url:"https://www.amazon.com/stores/WisconsinCheeseCompany/page/C8DA56FE-4AE6-44C7-B466-F11424E77F96"}
+};
+
+const PRELOADED_BRIEFINGS = {
+"Bobo's":{intro_pitch:"Bobo's has built a genuinely beloved brand in the oat bar space the kind of product that creates passionate repeat buyers who tell their friends. We help growing snack brands maximize Amazon performance and convert word-of-mouth momentum into sustainable channel growth.",amazon_gaps:["Subscribe and Save penetration for oat bars is a major opportunity since they are a daily snack habit perfectly suited for subscription","Bundle and variety pack strategy to increase average order value and drive trial of new flavors","A+ content does not fully tell the Boulder craft origin story that resonates with conscious consumers","Amazon advertising not optimized for health-conscious snacker audience searching for clean ingredient bars"],challenges:["Competing against RXBar, LARABAR, and Kind which have massive Amazon advertising budgets","Premium price point requires strong content to justify versus cheaper granola bar alternatives","Maintaining brand authenticity while scaling on a mass marketplace"],competitor_insights:"Kind and LARABAR dominate the natural bar space on Amazon with enormous review counts. RXBar has built a massive following with its minimal ingredient story. Bobo's differentiator is the homemade indulgent quality that sets it apart from purely functional bars and that story needs to be front and center in Amazon content.",talking_points:["We helped Whisps grow a snack brand on Amazon through smarter inventory and content strategy and the same playbook applies to Bobo's variety-driven catalog","Country Archer grew in the premium snack space by owning its ingredient story on Amazon and Bobo's has an equally compelling craft narrative","Your 4.7 star rating and loyal fanbase are powerful conversion assets we can build advertising that leverages that social proof","What is your current Subscribe and Save penetration rate on your top oat bar SKUs?"]},
+"Built Bar":{intro_pitch:"Built Bar has done something impressive and built a protein bar brand with a genuinely cult following around flavor and texture in a category that is usually pretty boring. We work with high-growth snack brands to protect and accelerate Amazon momentum before competitors catch up.",amazon_gaps:["Subscription program for a daily-use protein bar is a massive untapped retention opportunity","Flavor variety and rotating limited editions create urgency-based advertising opportunities not being fully exploited","A+ content does not fully communicate the texture and indulgence story that makes Built Bar different","Amazon advertising targeting gym-goers and protein bar enthusiasts could be much more segmented"],challenges:["Competing against Quest, ONE Bar, and RXBAR which have enormous Amazon presence","DTC strength may create channel conflict or deprioritization of Amazon relative to their own site","Managing flavor variety and limited edition SKUs efficiently across Amazon catalog"],competitor_insights:"Quest Bar dominates the protein bar space on Amazon with massive review counts and aggressive advertising. ONE Bar and RXBAR compete on clean ingredients and flavor. Built Bar's texture differentiation is genuinely unique and resonates strongly with buyers who have tried it. The challenge is getting trial from browsers who have not experienced it yet.",talking_points:["Organic India grew 300 percent by building a subscription base for daily-use products and Built Bar's protein bar is a perfect daily habit product","We helped snack brands build flavor launch strategies on Amazon that drove urgency and repeat purchase","Your review count and ratings are strong and we can build an advertising funnel that converts protein bar shoppers who have never tried Built Bar","Is Amazon currently your primary DTC channel or do you prioritize your own site?"]},
+"Candy Envy":{intro_pitch:"Candy Envy has built a solid Amazon presence in the gifting and bulk candy space with high purchase intent and strong seasonal spikes. We help specialty candy brands maximize Amazon performance and build year-round revenue beyond the holiday peaks.",amazon_gaps:["Gift occasion advertising not fully built around Valentine's Day, Easter, Halloween, and Christmas buying windows","Bulk and variety assortment opportunities since gifting buyers want curated variety packs","Brand story and curation not activated in A+ content","Review velocity program to build social proof faster on newer SKUs"],challenges:["Competing against bulk candy suppliers and large confectionery brands that undercut on price","Seasonal demand concentration requires careful inventory management","Building brand recognition in a category where buyers often search by candy type rather than brand name"],competitor_insights:"Bulk candy on Amazon is dominated by generic suppliers and large brands. The gifting segment where Candy Envy plays is driven by curation, presentation, and occasion relevance. Building a strong brand store and occasion-based advertising strategy is key to separating from commodity bulk candy.",talking_points:["Whisps improved cash flow 13 percent through smarter inventory planning and Candy Envy's seasonal concentration makes this critical","We have helped food brands build gift occasion advertising calendars that dramatically increase revenue during key holiday windows","Your Amazon brand-direct selling is a strength and we can help you build content that converts gift shoppers into loyal repeat buyers","What does your revenue split look like between Q4 holiday season versus the rest of the year?"]},
+"Crisp Power":{intro_pitch:"Crisp Power is a newer entrant in the better-for-you snack space which means there is a real opportunity to build the right Amazon foundation before bad habits form. We help emerging snack brands launch and scale on Amazon with the right content, distribution, and advertising structure from day one.",amazon_gaps:["Amazon presence appears early-stage and foundational listing optimization, A+ content, and brand store should be prioritized immediately","No current Amazon revenue data suggests limited or no Amazon sales which is a significant ground floor opportunity","Category positioning strategy needs to be defined early since better-for-you chips is a competitive but growing segment","Building initial review velocity is the most critical first step for a new brand on Amazon"],challenges:["Entering a competitive snack category without established Amazon presence or review base","Building brand awareness against established better-for-you snack brands with existing Amazon followings","Securing adequate FBA inventory infrastructure as the brand scales"],competitor_insights:"The better-for-you chip category on Amazon is heating up with brands like Wilde, Siete, and LesserEvil gaining significant momentum. First-mover advantage is eroding quickly and establishing a strong Amazon presence now is critical before the category becomes more crowded and advertising costs rise.",talking_points:["We have helped emerging snack brands build Amazon presence from zero and the brands that invest early in content and advertising infrastructure grow 3 to 5 times faster","Wilde Chips grew 38 percent year-over-year on Amazon by getting the fundamentals right early and the same opportunity exists for Crisp Power","The better-for-you snack category on Amazon is growing fast and getting in now with the right strategy is significantly cheaper than playing catch-up later","What is your current Amazon strategy and timeline?"]},
+"General Mills":{intro_pitch:"General Mills is one of the most iconic CPG companies in the world with brands that have been in American households for generations. We help large CPG brands optimize their Amazon channel performance and ensure brand equity built over decades translates into digital shelf dominance.",amazon_gaps:["Revenue across a large portfolio likely masks significant underperformance on individual SKUs and a catalog audit would unlock hidden revenue","Grocery and cereal categories on Amazon heavily favor Subscribe and Save and ensuring maximum penetration across flagship SKUs is critical","Large CPG brands often have content inconsistency across catalogs and a systematic A+ overhaul would improve conversion","Amazon advertising at this scale should include robust defense of branded search terms against private label and competitor conquest"],challenges:["Managing Amazon as a channel within a complex multi-retailer strategy that prioritizes Walmart, Target, and grocery chains","Amazon 1P relationship creates pricing and inventory control complexity","Competing with private label and smaller DTC brands that move faster on Amazon"],competitor_insights:"Kellogg's and Post compete directly in cereal on Amazon. Private label cereals increasingly compete on price. General Mills' brand equity including Cheerios, Wheaties, and Lucky Charms is enormous but requires active Amazon content investment to convert browsing shoppers who default to whatever is cheapest.",talking_points:["We have helped large CPG brands build systematic Amazon catalog management approaches that identify and fix the highest-impact underperformers","Subscribe and Save penetration on your consumable flagship SKUs is likely the single highest-ROI opportunity available right now","Even a 1 to 2 percent conversion improvement across the catalog translates to millions in additional revenue at General Mills scale","How is Amazon currently prioritized within General Mills' overall channel strategy?"]},
+"Lenny & Larry's":{intro_pitch:"Lenny and Larry's pioneered the protein cookie category and built a massive Amazon following before most brands understood the channel. We help established snack brands protect their category leadership and reignite growth after the plateau that follows rapid early scaling.",amazon_gaps:["Subscription strategy for a daily-use high-protein snack is a significant retention opportunity","With 41K reviews ensuring recent reviews are positive and addressing quality consistency issues proactively is important","Bundle and multipack optimization for the value-conscious protein snacker","Amazon advertising competitive defense against newer protein cookie brands gaining ground"],challenges:["Category creator status means Lenny and Larry's also educated consumers who then bought from cheaper competitors","Competing against newer protein bakery brands expanding into cookie formats","Maintaining flavor quality consistency at scale which is a persistent review concern"],competitor_insights:"Lenny and Larry's created the protein cookie category on Amazon and still leads in review count. But newer brands are gaining momentum in the space the brand built. Defending the flagship Complete Cookie position requires active advertising and content investment.",talking_points:["We helped Organic India maintain category leadership against newer competitors through subscription and retention investment and the same playbook applies here","Your 41K review count is one of the most valuable assets in the protein snack category and we can build advertising that uses that social proof to dominate new customer acquisition","Country Archer defended its jerky category position against newcomers through smarter Amazon advertising and a similar approach would work for Lenny and Larry's","What is your current blended ACOS across your protein cookie catalog?"]},
+"Lindt":{intro_pitch:"Lindt is the global benchmark for premium accessible chocolate and a brand that signals quality, gifting, and European craftsmanship to consumers worldwide. We help premium chocolate brands maximize their Amazon performance during gift-giving moments and build year-round revenue beyond the seasonal spikes.",amazon_gaps:["18 percent year-over-year decline signals distribution, pricing, or content issues requiring immediate attention","Gift occasion advertising around Valentine's Day, Mother's Day, and Christmas is likely the biggest Amazon revenue opportunity","Buy box suppression at 6 percent suggests third-party seller and pricing integrity issues","Premium chocolate A+ content should lead with Swiss heritage, master chocolatier story, and gifting occasion imagery"],challenges:["Premium chocolate is highly seasonal and managing Amazon inventory and advertising around gift occasions requires sophisticated planning","Competing with Godiva, Ghirardelli, and Ferrero Rocher on Amazon gift chocolate search terms where ad costs are high","Gray market sellers and unauthorized discount resellers are a persistent issue for premium chocolate brands"],competitor_insights:"Godiva and Ferrero Rocher compete directly with Lindt in premium gift chocolate on Amazon. During Q4, advertising costs for premium chocolate terms spike dramatically. The brands that invest in brand store and A+ content convert better without purely paying for placement.",talking_points:["Amazing Herbs recovered 98 percent buy box share through systematic seller enforcement and Lindt's gray market problem needs the same attention","We helped premium brands build gift occasion advertising calendars that dramatically outperformed during Valentine's Day and Q4","Your 18 percent annual decline needs a diagnosis and our first step would be identifying whether it is a distribution, content, or advertising issue","What does Lindt's Amazon advertising strategy look like across the different gift occasions throughout the year?"]},
+"PEZ":{intro_pitch:"PEZ is one of the most iconic candy brands in American culture and a product that triggers nostalgia in parents and delight in kids. We help iconic legacy candy brands translate that cultural recognition into Amazon performance that goes beyond novelty purchases to build repeat buying habits.",amazon_gaps:["PEZ's collectible dispenser catalog is a major Amazon opportunity requiring robust variety pack and gifting content strategy","Licensing and character dispenser drops create natural gifting advertising opportunities around film and TV releases","Buy box at 78 percent and 8 percent suppression rate suggest pricing and distribution control issues across a large catalog","Holiday and seasonal dispenser sets are high-conversion gifting products needing dedicated advertising campaigns"],challenges:["Amazon buyers searching for PEZ often find third-party resellers selling individual dispensers or unauthorized bundles","Managing a massive licensed product catalog across hundreds of character variants requires active listing oversight","Building repeat purchase habits in a category where PEZ is an occasional treat"],competitor_insights:"PEZ essentially owns its category on Amazon and there is no direct competitor for the dispenser-plus-candy format. The challenge is competing against all other candy and gifting products for the same gift-occasion budget. Building strong gift occasion advertising and making the most of licensed character tie-ins is key.",talking_points:["We helped candy brands build gift occasion advertising strategies that dramatically increased Q4 and Valentine's Day revenue","Whisps improved cash flow through better seasonal inventory management and PEZ's holiday dispenser sets have the same seasonal concentration challenge","Your brand recognition is extraordinary and the opportunity is converting that cultural awareness into consistent Amazon purchasing","What percentage of your PEZ Amazon revenue comes from dispensers versus candy refills?"]},
+"Pork King Good":{intro_pitch:"Pork King Good has built real momentum in the keto and low-carb snack space and is a brand that shows up for the keto community with great products and authentic positioning. We help growing better-for-you snack brands accelerate their Amazon growth before the category gets too crowded.",amazon_gaps:["Brand-direct selling at 97 percent is excellent and now the opportunity is maximizing conversion through better content and advertising","24.7 percent year-over-year growth is strong and the question is how to maintain that trajectory as the keto snack category matures","Bundle strategy including variety packs and flavor sampler sets perform extremely well for emerging snack brands","Keto community content not being fully leveraged in Amazon A+ and brand store"],challenges:["Keto diet trend cycles could impact demand as consumer interest shifts so building brand loyalty beyond the diet label is important","Competing against 4505 Meats, Mac's, and emerging pork rind brands gaining Amazon momentum","Scaling FBA inventory management to maintain strong in-stock rate as the brand grows"],competitor_insights:"4505 Meats and Mac's compete in the premium pork rind space. The keto snack category on Amazon is growing rapidly but attracting more competition. Pork King Good's brand-direct selling and strong growth trajectory are competitive advantages and the key is building brand equity beyond the keto label.",talking_points:["We helped emerging better-for-you snack brands build Amazon advertising funnels that convert keto and health-conscious shoppers at scale","Country Archer grew in the premium meat snack space by building a strong keto and paleo community on Amazon and a similar opportunity exists for Pork King Good","Your 24.7 percent growth rate is impressive and we can help you build the infrastructure to maintain that trajectory","What is your current customer acquisition cost on Amazon versus other channels?"]},
+"Righteous Felon":{intro_pitch:"Righteous Felon has built a premium craft jerky brand with genuine personality and is the kind of brand that stands out in a sea of generic meat sticks. We help artisan snack brands translate their brand story into Amazon performance and compete against big jerky players with far larger advertising budgets.",amazon_gaps:["Brand-direct selling at 91 percent is strong and the opportunity to reach 95 percent through proactive seller management exists","19.8 percent year-over-year growth is excellent and bundle packs and variety assortments would accelerate this further","Craft and artisan story not fully communicated in Amazon content since the Righteous Felon brand narrative is a genuine conversion asset","Amazon advertising targeting premium jerky shoppers could be more aggressive"],challenges:["Competing against Jack Link's, Krave, and Old Trapper which have massive Amazon advertising budgets","Premium price point requires strong content to justify against cheaper jerky alternatives","Building consistent inventory at the artisan quality level required by the brand promise"],competitor_insights:"Jack Link's dominates Amazon's jerky category with enormous advertising spend. Krave and Epic compete in the premium and grass-fed segment. Righteous Felon's craft positioning and flavor variety are genuine differentiators and the challenge is getting discovered by premium jerky buyers who currently default to more established brands.",talking_points:["Country Archer built a strong premium jerky presence on Amazon by owning the craft narrative and Righteous Felon has an even stronger brand story to tell","We helped artisan food brands build Amazon content that converts premium buyers looking to trade up from mass market jerky","Your variety of flavors is a huge Amazon opportunity since variety packs are consistently the highest-converting format in premium snack","What is your current ACOS on Amazon and are you running brand defense campaigns?"]},
+"Russell Stover":{intro_pitch:"Russell Stover is one of America's most recognized chocolate brands and a staple in gift-giving occasions from Valentine's Day to Christmas. We help legacy chocolate brands optimize their Amazon gifting performance and address the distribution and pricing challenges that come with managing a large catalog at scale.",amazon_gaps:["22.6 percent year-over-year decline requires urgent diagnosis since pricing, distribution, or content issues are likely driving the drop","186 SKUs across seasonal and everyday lines likely has underperforming listings dragging down brand health","Buy box suppression at 9 percent is a significant issue that needs immediate attention","Gift occasion advertising strategy needs to be built around key selling moments"],challenges:["Amazon 1P relationship and Walmart channel strength create pricing and inventory tension that hurts Amazon performance","Competing with Lindt, Godiva, and Ferrero Rocher on premium gifting while also competing with Hershey's in everyday chocolate","Gray market sellers and discount resellers are problematic for a brand with strong off-Amazon retail presence"],competitor_insights:"Russell Stover competes in a difficult position on Amazon since it is premium enough to face Lindt and Godiva but also priced to compete with Hershey's. The gifting segment is the highest-value opportunity particularly around seasonal moments. Without strong buy box control and pricing integrity Amazon will continue to underperform.",talking_points:["Amazing Herbs recovered 98 percent buy box share and 60 percent revenue increase through systematic seller enforcement and Russell Stover's 9 percent suppression needs the same immediate attention","We helped premium food brands build gift occasion advertising strategies that reversed multi-year Amazon revenue declines","Your 22 percent annual decline is recoverable and we have seen brands in similar situations turn around in 6 to 12 months with the right strategy","Is the Amazon decline being driven by buy box loss, reduced advertising investment, or gray market pricing?"]},
+"Setton Farms":{intro_pitch:"Setton Farms has built a trusted pistachio brand with genuine family farm heritage and that is exactly the kind of story that resonates with conscious food buyers on Amazon. We help specialty nut and snack brands convert that authentic origin story into Amazon performance that goes beyond commoditized nut search results.",amazon_gaps:["Brand-direct selling at 90 percent is solid and there is opportunity to push to 95 percent through seller management","Pistachio and nut category is increasingly competitive and content needs to clearly differentiate Setton Farms from commodity nut brands","Bundle and gifting set opportunities exist since premium pistachios make excellent gift items underutilized in Amazon content","Subscribe and Save for a staple snacking nut is a strong retention opportunity"],challenges:["Pistachio and tree nut category faces pricing pressure from commodity suppliers and large brands like Wonderful Pistachios","Building brand premium in a category where consumers often sort by price and treat all pistachios as equivalent","Managing inventory for a natural agricultural product with harvest seasonality"],competitor_insights:"Wonderful Pistachios dominates the Amazon pistachio category with massive advertising and brand recognition. Kirkland competes on Amazon with bulk value pricing. Setton Farms' differentiator is family farm heritage, quality consistency, and specialty flavor varieties and that story needs stronger Amazon content to justify the premium.",talking_points:["Natural Delights built a strong premium date brand on Amazon by owning their farm heritage story and the same approach would work for Setton Farms pistachios","We helped specialty food brands build content and advertising that converts buyers looking to trade up from commodity nuts","Your family farm story is a genuine Amazon differentiator since most pistachio buyers do not know who grew their nuts","What is your current conversion rate on your flagship pistachio SKU versus Wonderful Pistachios?"]},
+"SmartSweets":{intro_pitch:"SmartSweets has built a genuinely innovative position in the candy category with all the fun of candy but a fraction of the sugar. We help better-for-you candy brands maximize their Amazon performance and convert health-conscious candy lovers into loyal repeat buyers.",amazon_gaps:["Subscribe and Save for a guilt-free candy brand is a perfect subscription product since it is a daily snacking habit with health halo","4.2 percent year-over-year growth is positive but modest and there is significant room to accelerate with smarter advertising","Bundle and variety pack strategy makes sense since SmartSweets' variety of candy types is perfect for sampler packs","Amazon advertising targeting keto, low-sugar, and health-conscious candy shoppers needs to be more aggressive"],challenges:["Competing against YumEarth, Zolli Candy, and emerging no-sugar candy brands gaining Amazon momentum","Sugar-free category has quality perception challenges since taste skepticism among new buyers is a conversion barrier","Building repeat purchase habits in a category where buyers may default to regular candy when not actively thinking about health goals"],competitor_insights:"SmartSweets has built one of the strongest better-for-you candy brands on Amazon. YumEarth and Zollipops compete in the natural and low-sugar candy space. The challenge is maintaining growth as more brands enter the category and advertising costs rise. Building a strong subscription base now is critical to protect lifetime value.",talking_points:["We helped better-for-you food brands build subscription programs that dramatically improved customer retention","Organic India grew 300 percent by building a loyal subscriber base for health-conscious consumers and the same playbook applies for SmartSweets","Your brand story of candy you can feel good about is one of the most compelling in the snack category","What is your current Amazon Subscribe and Save penetration rate?"]},
+"Spry":{intro_pitch:"Spry has built a strong position in xylitol-sweetened gum and mints and is a genuinely differentiated product that dentists recommend and health-conscious consumers seek out. We help functional health food brands maximize their Amazon performance and convert professional recommendations into sustained repeat purchase.",amazon_gaps:["Brand-direct selling at 92 percent is strong and protecting and extending that buy box dominance should be a priority","Dentist and professional recommendation story not prominently featured in Amazon A+ content and this is Spry's most powerful conversion signal","Subscribe and Save penetration for a daily-use oral health product should be very high","Bundle opportunities exist around gum, mints, and toothpaste for a complete xylitol oral health system"],challenges:["Building consumer awareness of xylitol benefits in a market where most gum buyers do not actively think about oral health when purchasing","Competing against Orbit, Trident, and Extra which dominate gum search results on Amazon","Maintaining professional recommendation positioning while competing on a mass marketplace that defaults to lowest price"],competitor_insights:"Conventional gum brands dominate Amazon gum search results with scale advertising. In natural and functional gum, Pur and Simply Gum compete with Spry. Spry's xylitol positioning and dental professional endorsement are genuinely defensible differentiators but require active content investment to communicate to buyers searching generically for gum.",talking_points:["We helped health brands like Doctors Best compete against mass market alternatives by owning their clinical credibility story on Amazon","Ancient Nutrition grew by making professional endorsement and ingredient quality impossible to ignore in their Amazon content and the same playbook applies for Spry's dental recommendation story","Your subscription potential is enormous since daily gum use is one of the most habitual behaviors there is","What percentage of your Spry Amazon buyers are repeat purchasers versus first-time buyers?"]},
+"UNREAL":{intro_pitch:"UNREAL has built a clever brand premise with all the fun of candy-coated chocolate but real ingredients and no artificial junk. We help better-for-you confectionery brands maximize their Amazon presence and convert health-conscious candy lovers who are actively looking for cleaner alternatives.",amazon_gaps:["Slight year-over-year decline suggests the brand needs a content and advertising refresh to reignite growth momentum","Amazon advertising targeting clean candy, organic chocolate, and better-for-you candy searchers needs to be more aggressive","A+ content should lead with the unjunked ingredient story and side-by-side comparison with conventional candy","Bundle and variety strategy to drive trial across the full UNREAL product line"],challenges:["Competing against Hu Chocolate and Alter Eco in the premium clean candy space with strong Amazon brand stores","Building UNREAL's unique brand premise in a marketplace where most buyers do not know the brand","Sustaining growth as the better-for-you candy category becomes more crowded with new entrants"],competitor_insights:"Hu Kitchen and Alter Eco compete in the clean chocolate and candy space on Amazon with strong brand stores and loyal followings. Justin's competes in chocolate-coated nut products. UNREAL's premise of familiar candy formats with better ingredients is highly accessible but requires strong content to make the ingredient story land with Amazon shoppers.",talking_points:["We helped Alter Eco build a strong Amazon brand presence in the clean chocolate space and a similar playbook applies to UNREAL's better-for-you candy line","Natural Delights grew by making their ingredient quality story undeniable in Amazon content and UNREAL's unjunked narrative is equally compelling","Your variety of candy formats is a huge trial opportunity that variety packs would unlock","What is your current conversion rate on Amazon versus your best-performing retail channel?"]},
+"Vermont Smoke and Cure":{intro_pitch:"Vermont Smoke and Cure has built a premium artisan meat snack brand rooted in Vermont heritage and clean ingredients and that is exactly what health-conscious meat snack buyers are looking for. We help premium craft snack brands build Amazon infrastructure that matches their product quality.",amazon_gaps:["Brand-direct selling at 94 percent is excellent and the opportunity is maximizing that brand experience through better content","Small SKU count means every listing needs to be performing at peak with no room for underoptimized content","Vermont and New England heritage story not fully activated in Amazon A+ content and brand store","Clean ingredient and no-nitrate story needs to be more prominent since this is the primary decision driver for your target customer"],challenges:["Competing against EPIC, Chomps, and more heavily funded competitors in the clean meat snack space","Premium price point requires strong content to justify against cheaper conventional meat sticks","Building brand awareness for a regional brand in a national Amazon marketplace"],competitor_insights:"EPIC and Chomps have built large Amazon followings in the clean meat snack space with aggressive advertising and DTC momentum. Vermont Smoke and Cure's heritage and quality credentials are genuine differentiators but require more aggressive Amazon content and advertising investment to compete at the national scale these brands operate at.",talking_points:["Country Archer built a strong Amazon presence in premium craft jerky by owning the clean ingredient and origin story and Vermont Smoke and Cure has an equally powerful narrative","We helped artisan food brands build Amazon advertising strategies that convert premium meat snack buyers looking to trade up from conventional brands","Your Vermont heritage is a powerful trust signal for clean food buyers on Amazon and that story needs to be unmissable in your listings","What is your current Amazon advertising strategy and what are you spending monthly on platform?"]},
+"Wilde Chips":{intro_pitch:"Wilde Chips is one of the most exciting growth stories in the better-for-you snack space right now and 38 percent year-over-year growth on Amazon is a signal that the brand is resonating hard with the protein and clean snack audience. We help high-growth emerging brands build the infrastructure to sustain that momentum and scale to the next level.",amazon_gaps:["38 percent growth is exceptional and the question is what is the ceiling and what needs to happen to maintain it as the brand scales","Brand-direct selling at 96 percent is excellent and protecting that as the brand grows and attracts more reseller attention is important","Bundle and variety pack strategy to capitalize on buyer curiosity and drive trial across flavors","Subscription program would work well since a protein chip that replaces regular chips for keto and high-protein followers is a perfect daily habit product"],challenges:["Sustaining 38 percent growth trajectory as the better-for-you chip category gets more crowded","Managing FBA inventory at scale as demand accelerates since stockouts at this growth rate would be costly","Competing against Siete, Beanfields, and Quest chips which are well-established in the better-for-you chip space"],competitor_insights:"Siete dominates the grain-free chip space on Amazon. Quest Nutrition competes with protein chips. LesserEvil has strong momentum in clean ingredient chips. Wilde's chicken-based protein chips are genuinely differentiated in a sea of plant-based alternatives and that animal protein story resonates strongly with keto and carnivore diet followers.",talking_points:["We helped high-growth snack brands build the Amazon infrastructure to sustain and accelerate their momentum","Pork King Good is on a similar trajectory in the keto meat snack space and the brands that invest in subscription and bundle strategy now retain the customers they are acquiring","Your protein chip differentiation is genuinely unique on Amazon and there is a real opportunity to own the high-protein chip search category","What is your current Amazon advertising spend and ACOS?"]},
+"Wisconsin Cheese Company":{intro_pitch:"Wisconsin Cheese Company has authentic American dairy heritage that food buyers on Amazon respond to with real cheese, real Wisconsin origin, and real product quality. We help specialty food brands with strong regional identity build Amazon presence that communicates that authenticity to national buyers.",amazon_gaps:["No current Amazon revenue data suggests limited or early-stage Amazon presence which is a significant opportunity to build the right foundation","Wisconsin heritage and artisan cheese story is a powerful Amazon content angle in a category dominated by commodity cheese snacks","Gift basket and cheese board gifting opportunity exists since Wisconsin cheese is a classic gifting product Amazon shoppers actively search for","Clean ingredient and real cheese positioning needs to be front and center in all Amazon content"],challenges:["Specialty cheese and dairy products have shelf life and shipping considerations that complicate Amazon FBA operations","Competing against Tillamook, Cabot, and large dairy brands with more established Amazon presence","Building national brand awareness for a regional specialty brand in a category dominated by recognizable national names"],competitor_insights:"Tillamook and Cabot have established Amazon presences in premium dairy. In the cheese snack segment, Moon Cheese and Whisps compete with strong brand stores. Wisconsin Cheese Company's artisan heritage and authenticity are genuine differentiators but require investment in Amazon content and operations to compete on a national platform.",talking_points:["Whisps built a strong Amazon brand around premium cheese snacking and Wisconsin Cheese Company has an equally compelling quality and origin story","We have helped regional food brands build national Amazon presence by activating their local heritage as a point of differentiation","The gifting opportunity for Wisconsin cheese gift sets is particularly strong on Amazon where food gifts are a growing category","What are the primary barriers you see to scaling Wisconsin Cheese Company on Amazon right now?"]},
+"Deep River Snacks":{intro_pitch:"Deep River Snacks has built a principled brand in the kettle chip space with great product, social mission, and a genuine commitment to doing things right. We help mission-driven snack brands translate those values into Amazon performance that attracts and retains conscious consumers.",amazon_gaps:["4.1 percent year-over-year decline suggests competitive pressure that needs to be addressed through content and advertising investment","Social mission and give-back story not prominently featured in Amazon content and this is a genuine conversion driver for values-aligned shoppers","Bundle and multipack strategy for a snack chip brand since variety packs drive trial and increase average order value","Amazon advertising targeting kettle chip enthusiasts and mission-aligned food buyers needs to be more deliberate"],challenges:["Competing against Cape Cod, Dirty Chips, and premium kettle chip brands that dominate Amazon search results","Mission-driven positioning adds cost and justifying premium price point against conventional kettle chips requires strong content","Building brand recognition for a regional brand against brands with national advertising presence"],competitor_insights:"Cape Cod and Kettle Brand dominate the premium kettle chip space on Amazon. Dirty Chips and Good Health compete in the better-for-you chip segment. Deep River's social mission is a genuine brand differentiator that resonates with Amazon's growing socially conscious shopper segment.",talking_points:["We helped mission-driven food brands build Amazon content and advertising that attracts values-aligned buyers who become the most loyal long-term customers","Country Archer built a strong Amazon following in premium snacks by owning their brand story and Deep River has an equally compelling narrative","Your kettle chip quality and social mission together are a powerful combination and most chip buyers on Amazon do not know your story yet","What does your Amazon advertising strategy look like currently?"]},
+"Bendon":{intro_pitch:"Bendon has built a solid presence in activity books, coloring books, and educational publishing for kids and these are products that parents reach for consistently for entertainment and learning. We help children's publishing and activity brands maximize their Amazon performance in a category that still has strong physical product demand.",amazon_gaps:["142 SKU catalog likely has significant variation in listing quality and a systematic content audit would identify the highest-impact improvements","Children's activity books are a gifting category and gift occasion advertising around Christmas, birthdays, and back-to-school is likely underutilized","Licensed character tie-ins create advertising opportunities around media releases and seasons","Bundle sets and series completion strategies can drive repeat purchase"],challenges:["Competing against Dover Publications, School Zone, and large children's publishers with established Amazon presence","Physical activity books face long-term headwinds from digital alternatives and apps","Managing a 142-SKU catalog efficiently on Amazon without quality degradation on individual listings"],competitor_insights:"Dover Publications and Highlights dominate children's activity books on Amazon. Licensed character activity books from Disney and Marvel have enormous visibility. Bendon's strength is breadth across licensed properties and price point accessibility and maintaining visibility in a crowded category requires ongoing advertising investment.",talking_points:["We helped brands manage large diverse catalogs on Amazon while maintaining listing quality and advertising efficiency","Gift occasion advertising for children's activity books around Christmas and back-to-school is likely the highest-ROI Amazon opportunity","Your licensed property portfolio creates natural advertising opportunities tied to media releases","What is the breakdown of your Amazon revenue between licensed character titles versus non-licensed activity books?"]},
+"That's it.":{intro_pitch:"That's it. has built one of the most compelling better-for-you snack brands on Amazon with two ingredients, incredible quality, and a brand premise so simple it is genius. 22 percent year-over-year growth is a signal the market is responding and we help high-growth clean snack brands build the infrastructure to sustain and accelerate that momentum.",amazon_gaps:["22.4 percent growth is strong and a subscription program would dramatically improve retention and smooth out revenue volatility","Bundle strategy with variety packs and flavor assortments performs extremely well for two-ingredient snack brands where shoppers want to try everything","Brand store and A+ content do not fully exploit the two ingredients simplicity story that converts health-conscious buyers instantly","Amazon advertising targeting clean snack, paleo, Whole30, and allergen-free audiences is a significant opportunity"],challenges:["Competing against LARABAR and RXBar which have similar clean ingredient positioning and massive Amazon advertising budgets","Building trial for a premium-priced fruit bar in a category where buyers default to cheaper options unless the story lands immediately","Sustaining 22 percent growth as the clean snack category matures and more competition enters"],competitor_insights:"LARABAR and RXBar are the most direct competitors with similar minimal ingredient approaches. That's it.'s two-ingredient simplicity is arguably the purest execution of clean snacking with no nuts and no added anything. That allergen-free positioning opens up huge market segments that competitors cannot serve.",talking_points:["We helped high-growth clean food brands build subscription programs that converted one-time buyers into loyal monthly subscribers","Organic India grew 300 percent by making their ingredient purity story the centerpiece of their Amazon strategy and your two-ingredient premise is even simpler and more powerful","Your allergen-free positioning is an enormous underutilized Amazon opportunity since buyers with tree nut allergies actively search for snack alternatives and That's it. is one of very few that qualifies","What is your current Amazon Subscribe and Save penetration rate?"]},
+"Tillamook Country Smoker":{intro_pitch:"Tillamook Country Smoker has built impressive Amazon momentum in the premium meat snack space with 16.9 percent year-over-year growth signaling that the brand is resonating with the growing audience of premium jerky and meat stick buyers. We help growing meat snack brands build the Amazon infrastructure to sustain and accelerate that trajectory.",amazon_gaps:["16.9 percent growth is strong and a subscription program for a daily-use protein snack would dramatically improve customer retention","Bundle and variety pack strategy would work well since premium jerky buyers love variety packs and sampler assortments","Oregon and Pacific Northwest origin story not fully activated in Amazon A+ content and regional provenance is a trust signal for premium food buyers","Amazon advertising targeting keto, high-protein, and premium jerky shoppers could be significantly expanded"],challenges:["Competing against Jack Link's, EPIC, and Chomps which dominate Amazon jerky categories","Premium price point requires strong content to justify against cheaper conventional beef jerky","Managing inventory for a natural product with specific smoking and curing processes that add production complexity"],competitor_insights:"Jack Link's dominates Amazon jerky with enormous advertising scale. EPIC and Chomps compete in the premium and clean meat snack space. Tillamook Country Smoker's Pacific Northwest heritage and real smoke process are genuine differentiators and the challenge is making those quality signals visible to Amazon shoppers who are browsing a category dominated by Jack Link's shelf space.",talking_points:["Country Archer built a strong Amazon position in premium jerky by owning the craft and origin story and Tillamook Country Smoker has an equally compelling Pacific Northwest narrative","We helped premium meat snack brands build subscription programs that retained their most valuable customers","Your 16.9 percent growth shows the brand is resonating and the question is what investment is needed to push to 25 to 30 percent growth","What is your current Amazon advertising spend and ACOS?"]}
+};
+
+
+
+const RAW_BRANDS = [
+  {company:"Built Bar",amazon_brand:"Built Bar",category:"Grocery & Gourmet Food",subcategory:"Protein Bars",tier:"Tier 1",booth:"3371",annual_revenue:24596903.86,dominant_seller:"Built Bar"},
+  {company:"Lindt",amazon_brand:"Lindt",category:"Grocery & Gourmet Food",subcategory:"Chocolate",tier:"Tier 1",booth:"3147",annual_revenue:39883147.76,dominant_seller:"Amazon.com"},
+  {company:"That's it.",amazon_brand:"That's it.",category:"Grocery & Gourmet Food",subcategory:"Fruit Bars",tier:"Tier 2",booth:"1557",annual_revenue:19083122.77,dominant_seller:"That\'s it."},
+  {company:"Tillamook Country Smoker",amazon_brand:"Tillamook Country Smoker",category:"Grocery & Gourmet Food",subcategory:"Beef Jerky",tier:"Tier 3",booth:"1523",annual_revenue:17301155.91,dominant_seller:"Amazon.com"},
+  {company:"Lenny & Larry's",amazon_brand:"Lenny & Larry's",category:"Grocery & Gourmet Food",subcategory:"Protein Cookies",tier:"Tier 2",booth:"4352",annual_revenue:18330794.94,dominant_seller:"Amazon.com"},
+  {company:"Bobo's",amazon_brand:"Bobo's",category:"Grocery & Gourmet Food",subcategory:"Oat Bars",tier:"Tier 2",booth:"4053",annual_revenue:5493969.47,dominant_seller:"BOBO\'S"},
+  {company:"Bendon",amazon_brand:"Bendon",category:"Toys & Games",subcategory:"Children's Activity Books",tier:"Tier 2",booth:"1510",annual_revenue:8271893.89,dominant_seller:"Decade West"},
+  {company:"General Mills",amazon_brand:"General Mills",category:"Grocery & Gourmet Food",subcategory:"Breakfast Cereal",tier:"Tier 2",booth:"4137",annual_revenue:11743400.47,dominant_seller:"Amazon.com"},
+  {company:"Spry",amazon_brand:"Spry",category:"Health & Household",subcategory:"Xylitol Gum & Mints",tier:"Tier 2",booth:"2373",annual_revenue:11097915.63,dominant_seller:"Xlear"},
+  {company:"Candy Envy",amazon_brand:"Candy Envy",category:"Grocery & Gourmet Food",subcategory:"Bulk Candy",tier:"Tier 3",booth:"1678",annual_revenue:4145226.24,dominant_seller:"Candy Envy"},
+  {company:"SmartSweets",amazon_brand:"SmartSweets",category:"Grocery & Gourmet Food",subcategory:"Low Sugar Candy",tier:"Tier 3",booth:"4358",annual_revenue:7313821.48,dominant_seller:"Amazon.com"},
+  {company:"Wilde Chips",amazon_brand:"Wilde Chips",category:"Grocery & Gourmet Food",subcategory:"Protein Chips",tier:"Tier 2",booth:"4563",annual_revenue:12154281.52,dominant_seller:"Wilde Chips"},
+  {company:"UNREAL",amazon_brand:"UNREAL",category:"Grocery & Gourmet Food",subcategory:"Chocolate Candy",tier:"Tier 2",booth:"4447",annual_revenue:13457509.09,dominant_seller:"Unreal Brands"},
+  {company:"Righteous Felon",amazon_brand:"Righteous Felon",category:"Grocery & Gourmet Food",subcategory:"Craft Jerky",tier:"Tier 3",booth:"3859",annual_revenue:12589546.55,dominant_seller:"RTZN Brands"},
+  {company:"Setton Farms",amazon_brand:"Setton Farms",category:"Grocery & Gourmet Food",subcategory:"Pistachios",tier:"Tier 3",booth:"4233",annual_revenue:5359999.55,dominant_seller:"Amazon.com"},
+  {company:"Pork King Good",amazon_brand:"Pork King Good",category:"Grocery & Gourmet Food",subcategory:"Pork Rinds",tier:"Tier 4",booth:"4817",annual_revenue:3005270.25,dominant_seller:"Pork King Good"},
+  {company:"Russell Stover",amazon_brand:"Russell Stover",category:"Grocery & Gourmet Food",subcategory:"Chocolate Gift Boxes",tier:"Tier 2",booth:"2815",annual_revenue:12429164.03,dominant_seller:"Amazon.com"},
+  {company:"Deep River Snacks",amazon_brand:"Deep River Snacks",category:"Grocery & Gourmet Food",subcategory:"Kettle Chips",tier:"Tier 4",booth:"2569",annual_revenue:1882680.73,dominant_seller:"Amazon.com"},
+  {company:"PEZ",amazon_brand:"PEZ",category:"Grocery & Gourmet Food",subcategory:"Candy Dispensers",tier:"Tier 3",booth:"3547",annual_revenue:4875219.83,dominant_seller:"Amazon.com"},
+  {company:"Vermont Smoke and Cure",amazon_brand:"Vermont Smoke and Cure",category:"Grocery & Gourmet Food",subcategory:"Artisan Meat Snacks",tier:"Tier 4",booth:"4347",annual_revenue:2597728.09,dominant_seller:"Vermont Smoke & Cure"},
+  {company:"Crisp Power",amazon_brand:"Crisp Power",category:"Grocery & Gourmet Food",subcategory:"Pretzels",tier:"Tier 3",booth:"5548",annual_revenue:6447738.22,dominant_seller:"CRISP POWER"},
+  {company:"Wisconsin Cheese Company",amazon_brand:"Wisconsin Cheese Company",category:"Grocery & Gourmet Food",subcategory:"Cheese Assortments & Samplers",tier:"Tier 4",booth:"2757",annual_revenue:2424752.13,dominant_seller:"Wisconsin\'s Best, LLC"}
+];
+
+const FIREBASE_URL = 'https://luminize-expo-west-2026-default-rtdb.firebaseio.com';
+const FIREBASE_KEY = 'jarrod_sweets_snacks_2026';
+const STORAGE_KEY = 'luminize_sweets_snacks_2026';
+
+
+const TOTAL = 22;
+let userData={}, currentVisitFilter='all', currentTierFilter=null, currentSellerFilter=null, briefingCache=Object.assign({},PRELOADED_BRIEFINGS), currentBriefingBrand=null, currentVisitKey=null, selectedOutcome=null;
+
+function decodeFirebaseKey(k){return k.replace(/_DOT_/g,'.').replace(/_LB_/g,'[').replace(/_RB_/g,']').replace(/_SL_/g,'/').replace(/_HS_/g,'#').replace(/_DL_/g,'$');}
+
+async function loadData(){
+  try{
+    const r=await fetch(FIREBASE_URL+'/'+FIREBASE_KEY+'.json?_='+Date.now());
+    if(!r.ok)throw new Error('fetch failed');
+    const data=await r.json();
+    if(data&&typeof data==='object'){
+      if(data.brands){userData={};Object.keys(data.brands).forEach(k=>{userData[decodeFirebaseKey(k)]=data.brands[k];});}
+      else if(!data.customBrands){userData=data;}
+      if(data.customBrands&&Array.isArray(data.customBrands)){data.customBrands.forEach(b=>{if(!RAW_BRANDS.find(x=>x.company===b.company))RAW_BRANDS.push(b);});}
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(userData));
+    }else{const local=localStorage.getItem(STORAGE_KEY);if(local)userData=JSON.parse(local);}
+  }catch(e){try{const local=localStorage.getItem(STORAGE_KEY);if(local)userData=JSON.parse(local);}catch(e2){}}
+  updateCounts();renderTable();
+}
+
+async function syncBrandToCloud(company){
+  try{
+    const key=encodeURIComponent(company.replace(/\./g,'_DOT_').replace(/\[/g,'_LB_').replace(/\]/g,'_RB_').replace(/\//g,'_SL_').replace(/#/g,'_HS_').replace(/\$/g,'_DL_'));
+    await fetch(FIREBASE_URL+'/'+FIREBASE_KEY+'/brands/'+key+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(userData[company]||{})});
+  }catch(e){}
+}
+
+async function saveData(company){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(userData));
+    if(company){await syncBrandToCloud(company);}
+    else{for(const c of Object.keys(userData)){await syncBrandToCloud(c);}}
+    const t=document.getElementById('savedToast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);
+  }catch(e){localStorage.setItem(STORAGE_KEY,JSON.stringify(userData));}
+}
+
+// ── API Key management ──
+const API_KEY_STORAGE = 'luminize_anthropic_key';
+function getApiKey(){
+  const k=localStorage.getItem(API_KEY_STORAGE);
+  if(k)return k;
+  showApiKeyModal();
+  return null;
+}
+function showApiKeyModal(){document.getElementById('apiKeyModal').style.display='flex';}
+function saveApiKey(){
+  const k=document.getElementById('apiKeyInput').value.trim();
+  if(!k||!k.startsWith('sk-ant-')){document.getElementById('apiKeyError').style.display='block';return;}
+  localStorage.setItem(API_KEY_STORAGE,k);
+  document.getElementById('apiKeyModal').style.display='none';
+  document.getElementById('apiKeyError').style.display='none';
+}
+function clearApiKey(){localStorage.removeItem(API_KEY_STORAGE);document.getElementById('apiKeyInput').value='';showApiKeyModal();}
+
+function fmtRevenue(v){if(!v)return'<span class="revenue na">N/A</span>';if(v>=1000000)return`<span class="revenue">$${(v/1e6).toFixed(1)}M</span>`;if(v>=1000)return`<span class="revenue">$${(v/1000).toFixed(0)}K</span>`;return`<span class="revenue">$${v}</span>`;}
+
+function fmtDominantSeller(b){
+  const ds=b.dominant_seller||'—';
+  if(ds==='—')return'<span style="color:var(--muted);font-size:12px">—</span>';
+  let tc='is-third',tl='3P Seller';
+  const dl=ds.toLowerCase();
+  if(dl.includes('amazon.com')||dl==='amazon'){tc='is-amazon';tl='Amazon';}
+  else if(dl.includes('luminize')){tc='is-luminize';tl='Luminize';}
+  else{const cf=(b.company||'').toLowerCase().split(' ')[0];if(cf.length>3&&dl.includes(cf)){tc='is-brand';tl='Brand Direct';}}
+  return`<div class="dom-seller"><span class="ds-name" title="${ds}">${ds}</span><span class="ds-tag ${tc}">${tl}</span></div>`;
+}
+
+const outcomeColors={'Hot Lead':'linear-gradient(135deg,#dc2626,#ef4444)','Follow Up':'linear-gradient(135deg,#d97706,#f59e0b)','Interested':'linear-gradient(135deg,#059669,#10b981)','Not a Fit':'linear-gradient(135deg,#374151,#4b5563)','Not Interested':'linear-gradient(135deg,#7f1d1d,#991b1b)'};
+const outcomeIcons={'Hot Lead':'🔥','Follow Up':'👀','Interested':'✅','Not a Fit':'⏭','Not Interested':'🚫'};
+
+function buildRow(b,i){
+  const k=b.company,ud=userData[k]||{},visited=ud.visited||false;
+  const tn=(b.tier||'').replace('Tier ','');
+  const ek=k.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  const catShort=(b.category||'').replace('Baby Products','Baby').replace('Toys & Games','Toys');
+  return`<tr data-visited="${visited}" class="${visited?'visited-row':''}" style="animation-delay:${i*.025}s;${ud.starred?'border-left:3px solid #f0b429;background:rgba(240,180,41,.04);':''}">
+<td style="display:flex;align-items:center;gap:6px">
+  <button class="check-btn ${visited?'checked':''}" onclick="toggleVisited('${ek}',this)">${visited?'✓':''}</button>
+  <button onclick="toggleStar('${ek}',this)" style="background:none;border:none;cursor:pointer;font-size:18px;padding:0;line-height:1;color:${ud.starred?'#f0b429':'rgba(255,255,255,0.35)'};transition:all .15s">${ud.starred?'★':'☆'}</button>
+</td>
+<td>
+  <div class="brand-name">${ud.starred?'<span style="color:#f0b429;font-size:14px;margin-right:2px">★</span>':''}${b.company}${tn?`<span class="tier-badge tier-${tn}">T${tn}</span>`:''}${b.booth?`<span class="booth-badge">Booth ${b.booth}</span>`:''}
+  </div>
+  <div class="brand-category">${catShort}${b.subcategory?` · ${b.subcategory}`:''}</div>
+  <div style="display:flex;align-items:center;gap:10px;margin-top:3px">
+    <a href="https://www.amazon.com/s?k=${encodeURIComponent(b.amazon_brand)}" target="_blank" style="color:var(--teal);text-decoration:none;font-size:11px;font-weight:500;opacity:.85">View on Amazon ↗</a>
+    <button class="briefing-btn" data-company="${k.replace(/"/g,'&quot;')}" style="background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(0,194,184,.2));border:1px solid rgba(124,58,237,.4);color:#a78bfa;font-family:'Sora';font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;cursor:pointer">Booth Briefing</button>
+  </div>
+</td>
+<td>
+  <div onclick="openPreShowNote('${ek}',this)" style="min-height:32px;max-width:180px;font-family:'Sora';font-size:11px;color:${ud.preShowNote?'var(--text)':'var(--muted)'};cursor:pointer;padding:5px 8px;border-radius:5px;border:1px solid ${ud.preShowNote?'rgba(0,194,184,.3)':'var(--border)'};background:${ud.preShowNote?'rgba(0,194,184,.05)':'transparent'};line-height:1.4;white-space:pre-wrap;word-break:break-word;transition:all .15s">
+    ${ud.preShowNote||'<span style=\'opacity:.4;font-size:10px\'>+ Add note</span>'}
+  </div>
+</td>
+<td>${fmtRevenue(b.annual_revenue)}</td>
+<td>${fmtDominantSeller(b)}</td>
+<td><div class="meeting-cell">
+  <input type="date" class="meeting-input" value="${ud.meetingDate||''}" onchange="updateField('${ek}','meetingDate',this.value)">
+  <input type="text" class="meeting-input" value="${(ud.meetingLocation||'').replace(/'/g,'&#39;')}" placeholder="📍 Location" onchange="updateField('${ek}','meetingLocation',this.value)">
+</div></td>
+<td>
+  <button onclick="openVisitSummary('${ek}')" style="background:${ud.outcome?outcomeColors[ud.outcome]||'rgba(0,194,184,.1)':'var(--surface2)'};border:1px solid ${ud.outcome?'transparent':'var(--border)'};color:${ud.outcome?'#fff':'var(--muted)'};font-family:'Sora';font-size:11px;font-weight:600;padding:6px 14px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:all .15s;">
+    ${ud.outcome?outcomeIcons[ud.outcome]+' '+ud.outcome:'+ Log Visit'}
+  </button>
+  ${ud.notes?`<div style="font-size:10px;color:var(--muted);margin-top:5px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${ud.notes}">${ud.notes}</div>`:''}
+</td>
+</tr>`;
+}
+
+function updateCounts(){
+  const v=Object.values(userData).filter(u=>u.visited).length,p=Math.round(v/TOTAL*100);
+  document.getElementById('visitedCount').textContent=v;
+  const ring=document.getElementById('progressRing');if(ring){const c=94.25;ring.style.strokeDashoffset=c-(c*(p/100));}
+  document.getElementById('progressPct').textContent=p+'%';
+}
+
+async function toggleVisited(k,btn){if(!userData[k])userData[k]={};userData[k].visited=!userData[k].visited;const v=userData[k].visited;btn.classList.toggle('checked',v);btn.textContent=v?'✓':'';btn.closest('tr').setAttribute('data-visited',v);btn.closest('tr').classList.toggle('visited-row',v);updateCounts();saveData(k);}
+async function updateField(k,f,v){if(!userData[k])userData[k]={};userData[k][f]=v;saveData(k);}
+async function toggleStar(company,btn){if(!userData[company])userData[company]={};userData[company].starred=!userData[company].starred;const s=userData[company].starred;btn.textContent=s?'★':'☆';btn.style.color=s?'#f0b429':'rgba(255,255,255,0.35)';saveData(company);}
+
+function setVisitFilter(f,btn){currentVisitFilter=f;document.querySelectorAll('#btn-all,#btn-unvisited,#btn-visited,#btn-starred').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderTable();}
+function setTierFilter(t,btn){if(currentTierFilter===t){currentTierFilter=null;btn.classList.remove('active');}else{currentTierFilter=t;document.querySelectorAll('.tier-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}renderTable();}
+function setSellerFilter(f,btn){if(currentSellerFilter===f){currentSellerFilter=null;btn.classList.remove('active');}else{currentSellerFilter=f;document.querySelectorAll('#seller-btn-amazon,#seller-btn-brand,#seller-btn-3p').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}renderTable();}
+
+function getRouteOrder(boothStr){
+  if(!boothStr)return 9999;
+  const booth=parseInt(String(boothStr).split(',')[0].trim())||9999;
+  return booth;
+}
+
+function getFiltered(){
+  const q=document.getElementById('searchInput').value.toLowerCase(),sort=document.getElementById('sortSelect').value;
+  let list=RAW_BRANDS.filter(b=>{
+    if(q&&!b.company.toLowerCase().includes(q)&&!(b.category||'').toLowerCase().includes(q)&&!(b.subcategory||'').toLowerCase().includes(q))return false;
+    if(currentVisitFilter==='visited'&&!(userData[b.company]||{}).visited)return false;
+    if(currentVisitFilter==='unvisited'&&(userData[b.company]||{}).visited)return false;
+    if(currentVisitFilter==='starred'&&!(userData[b.company]||{}).starred)return false;
+    if(currentTierFilter){const tn=parseInt((b.tier||'').replace('Tier ',''));if(tn!==currentTierFilter)return false;}
+    if(currentSellerFilter){
+      const ds=(b.dominant_seller||'').toLowerCase();
+      const co=(b.company||'').toLowerCase().split(' ')[0];
+      let sellerType='3p';
+      if(ds.includes('amazon.com')||ds==='amazon')sellerType='amazon';
+      else if(co.length>3&&ds.includes(co))sellerType='brand';
+      if(currentSellerFilter!==sellerType)return false;
+    }
+    return true;
+  });
+  list.sort((a,b)=>{
+    if(sort==='revenue_desc')return(b.annual_revenue||0)-(a.annual_revenue||0);
+    if(sort==='revenue_asc')return(a.annual_revenue||0)-(b.annual_revenue||0);
+    if(sort==='alpha')return a.company.toLowerCase().localeCompare(b.company.toLowerCase());
+    if(sort==='tier')return(a.tier||'').localeCompare(b.tier||'');
+    if(sort==='route')return getRouteOrder(a.booth)-getRouteOrder(b.booth);
+    return 0;
+  });
+  return list;
+}
+
+function renderTable(){
+  const filtered=getFiltered();
+  document.getElementById('tableBody').innerHTML=filtered.map((b,i)=>buildRow(b,i)).join('');
+  const el=document.getElementById('resultsCount');
+  if(el)el.textContent=filtered.length+' BRAND'+(filtered.length!==1?'S':'');
+}
+
+// ── Briefing ──
+function openBriefingByName(n){const b=RAW_BRANDS.find(x=>x.company===n);if(b)openBriefing(b);}
+function openBriefing(brand){
+  currentBriefingBrand=brand;
+  document.getElementById('briefingModal').style.display='flex';
+  document.body.style.overflow='hidden';
+  document.getElementById('briefingBrandName').textContent=brand.company;
+  const meta=[];
+  if(brand.tier)meta.push(`<span style="background:rgba(124,58,237,.15);color:#a78bfa;border:1px solid rgba(124,58,237,.3);padding:1px 7px;border-radius:3px;font-size:10px;font-weight:600">${brand.tier}</span>`);
+  if(brand.booth)meta.push(`<span>Booth ${brand.booth}</span>`);
+  if(brand.category)meta.push(`<span>${brand.category}</span>`);
+  if(brand.annual_revenue)meta.push(`<span style="color:var(--teal);font-weight:600">$${(brand.annual_revenue/1e6).toFixed(1)}M TTM</span>`);
+  document.getElementById('briefingMeta').innerHTML=meta.join('<span style="color:var(--border)"> · </span>');
+  document.getElementById('briefingGenerate').style.display='block';
+  document.getElementById('briefingLoading').style.display='none';
+  document.getElementById('briefingContent').style.display='none';
+  document.getElementById('regenBtn').style.display='none';
+  switchTab('briefing');
+  if(briefingCache[brand.company])showBriefingContent(briefingCache[brand.company]);
+}
+function closeBriefing(){document.getElementById('briefingModal').style.display='none';document.body.style.overflow='';}
+
+async function generateBriefing(){
+  if(!currentBriefingBrand)return;
+  const brand=currentBriefingBrand;
+  document.getElementById('briefingGenerate').style.display='none';
+  document.getElementById('briefingLoading').style.display='block';
+  const revStr=brand.annual_revenue?`$${(brand.annual_revenue/1e6).toFixed(1)}M TTM`:'unknown';
+  const CLIENTS=`Snacks/Food: Whisps, Country Archer, Natural Delights, Earthbath
+Pet: Earthbath, Animal Essentials, HuggleHounds, ZippyPaws
+Health & Supplements: Doctors Best, Organic India, Carlson Labs, Ancient Nutrition, Love Wellness
+Beauty: Acure, Giovanni, TruSkin Naturals, Duradry
+Grocery & Food: Whisps, Country Archer, Natural Delights`;
+  const CASES=`- Earthbath (pet grooming): 315% sales increase, 100% improvement in 30-day retention — CLV + purchase frequency strategy
+- Baby Shusher (baby): Strong subscription and repeat-purchase optimization — built Amazon channel from white-glove approach
+- JL Childress (baby travel): $13M deal — catalog optimization and distribution management
+- My Brest Friend (nursing): $12M deal — brand control and Amazon exclusivity
+- Amazing Herbs (supplements): 60% revenue increase, 98% buy box share — rogue seller elimination
+- Whisps (food/snacks): 13% cashflow improvement — 3PL + inventory forecasting
+- Organic India (supplements): 300% revenue increase YOY, 66% conversion rate increase
+- Duradry (personal care): 55% YOY sales increase`;
+  const prompt=`You are an expert Amazon agency strategist at Luminize attending ABC Kids Expo 2026. You are about to visit "${brand.company}" at Booth ${brand.booth||'TBD'}.
+Brand: ${brand.category} > ${brand.subcategory}, ${revStr}, Dominant Seller: ${brand.dominant_seller||'unknown'}
+LUMINIZE CLIENTS (reference by name for social proof): ${CLIENTS}
+LUMINIZE CASE STUDY RESULTS (weave 1-2 naturally into talking points): ${CASES}
+Never fabricate numbers.
+Respond ONLY in JSON (no markdown, no backticks):
+{"intro_pitch":"warm 2-3 sentence opener tailored to this baby/kids brand","amazon_gaps":["gap1","gap2","gap3","gap4"],"challenges":["c1","c2","c3"],"competitor_insights":"2-3 sentences on Amazon competitive landscape","talking_points":["tp1","tp2","tp3","tp4"]}`;
+  const apiKey=getApiKey();
+  if(!apiKey){document.getElementById('briefingLoading').style.display='none';document.getElementById('briefingGenerate').style.display='block';return;}
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+    const d=await r.json();
+    const raw=d.content.map(c=>c.text||'').join('');
+    const parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    briefingCache[brand.company]=parsed;showBriefingContent(parsed);
+  }catch(e){
+    document.getElementById('briefingLoading').style.display='none';
+    document.getElementById('briefingContent').innerHTML='<div style="text-align:center;padding:30px;color:var(--muted);font-size:12px">⚠️ Failed to generate. Please try again.</div>';
+    document.getElementById('briefingContent').style.display='block';
+    document.getElementById('regenBtn').style.display='block';
+  }
+}
+function regenerateBriefing(){delete briefingCache[currentBriefingBrand.company];document.getElementById('briefingContent').style.display='none';document.getElementById('regenBtn').style.display='none';generateBriefing();}
+function showBriefingContent(d){
+  document.getElementById('briefingLoading').style.display='none';
+  document.getElementById('briefingGenerate').style.display='none';
+  document.getElementById('regenBtn').style.display='block';
+  document.getElementById('briefingContent').innerHTML=`
+<div class="brief-section"><div class="brief-section-header gold">💬 &nbsp;INTRO PITCH</div><div class="brief-section-body">${d.intro_pitch||''}</div></div>
+<div class="brief-section"><div class="brief-section-header purple">🔍 &nbsp;AMAZON GAPS</div><div class="brief-section-body"><ul>${(d.amazon_gaps||[]).map(g=>`<li>${g}</li>`).join('')}</ul></div></div>
+<div class="brief-section"><div class="brief-section-header blue">⚡ &nbsp;KEY CHALLENGES</div><div class="brief-section-body"><ul>${(d.challenges||[]).map(c=>`<li>${c}</li>`).join('')}</ul></div></div>
+<div class="brief-section"><div class="brief-section-header teal">🏆 &nbsp;COMPETITOR INSIGHTS</div><div class="brief-section-body">${d.competitor_insights||''}</div></div>
+<div class="brief-section"><div class="brief-section-header gold">🎯 &nbsp;TALKING POINTS</div><div class="brief-section-body"><ul>${(d.talking_points||[]).map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`;
+  document.getElementById('briefingContent').style.display='block';
+}
+
+let currentTab='briefing';
+function switchTab(tab){
+  currentTab=tab;
+  const bb=document.getElementById('briefingBody'),ab=document.getElementById('analyticsBody');
+  const tb=document.getElementById('tabBriefing'),ta=document.getElementById('tabAnalytics');
+  const footer=document.getElementById('briefingFooter');
+  bb.style.display='none';if(ab)ab.style.display='none';
+  [tb,ta].forEach(t=>{if(t){t.style.borderBottomColor='transparent';t.style.color='var(--muted)';}});
+  if(tab==='briefing'){bb.style.display='block';tb.style.borderBottomColor='var(--teal)';tb.style.color='var(--teal)';footer.style.display='flex';}
+  else if(tab==='analytics'){if(ab)ab.style.display='block';if(ta){ta.style.borderBottomColor='#3b9eff';ta.style.color='#3b9eff';}footer.style.display='none';renderAnalytics(currentBriefingBrand);}
+}
+
+function renderAnalytics(brand){
+  const el=document.getElementById('analyticsContent');
+  const ss=SS_DATA[brand.company]||null;
+  if(!ss){
+    el.innerHTML=`<div style="text-align:center;padding:50px 20px"><div style="font-size:32px;margin-bottom:12px">📊</div><div style="font-family:'Sora';font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px">No SmartScout Data Available</div><a href="https://app.smartscout.com" target="_blank" style="display:inline-block;margin-top:20px;background:rgba(59,158,255,.12);border:1px solid rgba(59,158,255,.3);color:#3b9eff;font-family:'Sora';font-size:12px;font-weight:600;padding:8px 18px;border-radius:6px;text-decoration:none">Open SmartScout ↗</a></div>`;
+    return;
+  }
+  const fmt$=v=>v?'$'+(v>=1e6?(v/1e6).toFixed(1)+'M':(v/1e3).toFixed(0)+'K'):'—';
+  const fmtPct=v=>v!==null&&v!==undefined?v+'%':'—';
+  const fmtGrowth=v=>{if(v===null||v===undefined)return'<span style="color:var(--muted)">—</span>';const color=v>0?'#10b981':v<0?'#f87171':'var(--muted)';const arrow=v>0?'▲':v<0?'▼':'';return`<span style="color:${color};font-weight:700">${arrow} ${Math.abs(v)}%</span>`;};
+  const fmtScore=v=>{if(!v)return'—';const score=parseFloat(v);const color=score>=8?'#10b981':score>=6?'#f0b429':'#f87171';return`<span style="color:${color};font-weight:700;font-size:18px">${score}</span><span style="color:var(--muted);font-size:11px">/10</span>`;};
+  const fmtStars=v=>{if(!v)return'—';const r=parseFloat(v);return`<span style="color:#f0b429">${'★'.repeat(Math.floor(r))}</span><span style="color:var(--muted)">${'★'.repeat(5-Math.floor(r))}</span> <span style="color:var(--muted);font-size:11px">${r}</span>`;};
+  const fmtInStock=v=>{if(v===null||v===undefined)return'—';const color=v>=85?'#10b981':v>=60?'#f0b429':'#f87171';return`<span style="color:${color};font-weight:700">${v}%</span>`;};
+  const fmtBB=v=>{if(v===null||v===undefined)return'—';const color=v<=2?'#10b981':v<=8?'#f0b429':'#f87171';return`<span style="color:${color};font-weight:700">${v}%</span>`;};
+  const card=(label,value,sub='')=>`<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;"><div style="font-family:'Bebas Neue';font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-bottom:6px">${label}</div><div style="font-family:'Sora';font-size:15px;font-weight:700;color:var(--text)">${value}</div>${sub?`<div style="font-size:10px;color:var(--muted);margin-top:3px">${sub}</div>`:''}</div>`;
+  el.innerHTML=`
+    <div style="margin-bottom:18px">
+      <div style="font-family:'Bebas Neue';font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px">REVENUE & GROWTH</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        ${card('TTM Revenue',fmt$(ss.ttm_revenue))}
+        ${card('Monthly Rev.',fmt$(ss.monthly_revenue))}
+        ${card('Brand Score',fmtScore(ss.brand_score),'SmartScout rating')}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+        ${card('1-Month Growth',fmtGrowth(ss.growth_1mo),'vs prior month')}
+        ${card('12-Month Growth',fmtGrowth(ss.growth_12mo),'year over year')}
+      </div>
+    </div>
+    <div style="margin-bottom:18px">
+      <div style="font-family:'Bebas Neue';font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px">SELLER HEALTH</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        ${card('Dominant Seller',ss.dominant_seller||'—',fmtPct(ss.dominant_seller_pct)+' of sales')}
+        ${card('Avg. # Sellers',ss.avg_sellers?ss.avg_sellers.toFixed(1):'—','competing sellers')}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+        ${card('In-Stock Rate',fmtInStock(ss.in_stock_rate),'availability')}
+        ${card('Buy Box Suppression',fmtBB(ss.buy_box_suppression),'lower is better')}
+      </div>
+    </div>
+    <div style="margin-bottom:18px">
+      <div style="font-family:'Bebas Neue';font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px">CATALOG & REVIEWS</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        ${card('Products',ss.product_count||'—','total ASINs')}
+        ${card('Avg. Price',ss.avg_price?'$'+ss.avg_price.toFixed(2):'—')}
+        ${card('Total Reviews',ss.total_reviews?ss.total_reviews.toLocaleString():'—')}
+      </div>
+      <div style="margin-top:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 16px">
+        <div style="font-family:'Bebas Neue';font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-bottom:6px">RATING</div>
+        <div>${fmtStars(ss.avg_rating)}</div>
+      </div>
+    </div>
+    ${ss.storefront_url?`<a href="${ss.storefront_url}" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(59,158,255,.08);border:1px solid rgba(59,158,255,.25);color:#3b9eff;font-family:'Sora';font-size:12px;font-weight:600;padding:11px;border-radius:8px;text-decoration:none">View Amazon Storefront ↗</a>`:''}
+  `;
+}
+
+// ── Visit modal ──
+function openVisitSummary(key){
+  currentVisitKey=key;selectedOutcome=null;
+  const ud=userData[key]||{};
+  const brand=RAW_BRANDS.find(b=>b.company===key);
+  document.getElementById('visitModalBrand').textContent=brand?brand.company:key;
+  document.getElementById('visitNotes').value=ud.notes||'';
+  document.getElementById('visitContact').value=ud.contact||'';
+  document.getElementById('visitContactTitle').value=ud.contactTitle||'';
+  document.querySelectorAll('.outcome-btn').forEach(b=>b.style.opacity='1');
+  if(ud.outcome){selectedOutcome=ud.outcome;document.querySelectorAll('.outcome-btn').forEach(b=>{b.style.opacity=b.getAttribute('data-outcome')===ud.outcome?'1':'0.4';});}
+  document.getElementById('visitModal').style.display='flex';document.body.style.overflow='hidden';
+}
+function closeVisitSummary(){document.getElementById('visitModal').style.display='none';document.body.style.overflow='';currentVisitKey=null;}
+function selectOutcome(outcome){selectedOutcome=outcome;document.querySelectorAll('.outcome-btn').forEach(b=>{b.style.opacity=b.getAttribute('data-outcome')===outcome?'1':'0.35';b.style.transform=b.getAttribute('data-outcome')===outcome?'scale(1.04)':'scale(1)';});}
+function saveVisitSummary(){
+  if(!currentVisitKey)return;
+  if(!userData[currentVisitKey])userData[currentVisitKey]={};
+  userData[currentVisitKey].notes=document.getElementById('visitNotes').value;
+  userData[currentVisitKey].contact=document.getElementById('visitContact').value;
+  userData[currentVisitKey].contactTitle=document.getElementById('visitContactTitle').value;
+  userData[currentVisitKey].outcome=selectedOutcome;
+  userData[currentVisitKey].visited=true;
+  saveData(currentVisitKey);updateCounts();renderTable();closeVisitSummary();
+}
+
+// ── Pre-show notes ──
+function openPreShowNote(company,el){
+  const current=(userData[company]||{}).preShowNote||'';
+  const decoded=company.replace(/\\'/g,"'");
+  const editor=document.createElement('textarea');
+  editor.value=current;
+  editor.style.cssText='width:180px;min-height:80px;font-family:Sora,sans-serif;font-size:11px;color:var(--text);background:var(--surface2);border:1px solid var(--teal);border-radius:5px;padding:6px 8px;resize:vertical;outline:none;line-height:1.4';
+  editor.placeholder='Contact name, email reference, reason for meeting...';
+  const save=document.createElement('button');
+  save.textContent='Save';
+  save.style.cssText='margin-top:4px;font-family:Sora,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 12px;border-radius:4px;border:none;background:linear-gradient(135deg,var(--purple),var(--teal));color:#fff;cursor:pointer;display:block';
+  const wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column';
+  wrap.appendChild(editor);wrap.appendChild(save);
+  el.parentNode.replaceChild(wrap,el);
+  editor.focus();
+  save.addEventListener('click',()=>{if(!userData[decoded])userData[decoded]={};userData[decoded].preShowNote=editor.value.trim();saveData(decoded);renderTable();});
+  editor.addEventListener('keydown',e=>{if(e.key==='Escape')renderTable();});
+}
+
+// ── Add brand ──
+function openAddBrand(){document.getElementById('ab-name').value='';document.getElementById('ab-booth').value='';document.getElementById('ab-notes').value='';document.getElementById('addBrandModal').style.display='flex';setTimeout(()=>document.getElementById('ab-name').focus(),100);}
+function closeAddBrand(){document.getElementById('addBrandModal').style.display='none';}
+async function saveNewBrand(){
+  const name=document.getElementById('ab-name').value.trim();
+  if(!name){document.getElementById('ab-name').style.borderColor='#ef4444';return;}
+  const booth=document.getElementById('ab-booth').value.trim();
+  const notes=document.getElementById('ab-notes').value.trim();
+  RAW_BRANDS.push({company:name,amazon_brand:name,booth:booth||'TBD',category:document.getElementById('ab-category').value,subcategory:'',tier:'Tier 4',annual_revenue:null,dominant_seller:'',isCustom:true});
+  if(!userData[name])userData[name]={};
+  if(notes)userData[name].preShowNote=notes;
+  userData[name].starred=true;
+  saveData(name);closeAddBrand();renderTable();
+  const toast=document.getElementById('savedToast');toast.textContent='✓ '+name+' added';toast.classList.add('show');setTimeout(()=>{toast.classList.remove('show');toast.textContent='✓ Saved';},2500);
+}
+
+// ── CSV Export ──
+function exportCSV(){
+  const rows=[['Brand','Category','Subcategory','Booth','TTM Revenue','Dominant Seller','Outcome','Contact Name','Contact Title','Meeting Date','Meeting Location','Pre-Show Notes','Notes','Visited']];
+  RAW_BRANDS.forEach(b=>{
+    const ud=userData[b.company]||{};
+    rows.push([b.company,b.category||'',b.subcategory||'',b.booth||'',b.annual_revenue?'$'+(b.annual_revenue/1e6).toFixed(2)+'M':'',b.dominant_seller||'',ud.outcome||'',ud.contact||'',ud.contactTitle||'',ud.meetingDate||'',ud.meetingLocation||'',(ud.preShowNote||'').split('\n').join(' '),(ud.notes||'').split('\n').join(' '),ud.visited?'Yes':'No']);
+  });
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='sweets-snacks-2026-luminize.csv';a.click();URL.revokeObjectURL(url);
+}
+
+// ── Events ──
+document.addEventListener('DOMContentLoaded',function(){
+  const m=document.getElementById('briefingModal');if(m)m.addEventListener('click',e=>{if(e.target===m)closeBriefing();});
+  const vm=document.getElementById('visitModal');if(vm)vm.addEventListener('click',e=>{if(e.target===vm)closeVisitSummary();});
+  const am=document.getElementById('addBrandModal');if(am)am.addEventListener('click',e=>{if(e.target===am)closeAddBrand();});
+  document.addEventListener('click',e=>{const b=e.target.closest('.briefing-btn');if(b)openBriefingByName(b.getAttribute('data-company'));});
+  // Pre-fill key input if already saved
+  const saved=localStorage.getItem(API_KEY_STORAGE);
+  if(saved)document.getElementById('apiKeyInput').value=saved;
+  // Enter key submits
+  document.getElementById('apiKeyInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveApiKey();});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeBriefing();closeVisitSummary();}});
+window.addEventListener('beforeunload',saveData);
+loadData();
+</script>
+
+<!-- API Key Modal -->
+<div id="apiKeyModal" style="display:none;position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;width:90%;max-width:440px;overflow:hidden;box-shadow:0 0 60px rgba(124,58,237,.3);">
+    <div style="padding:24px 28px 20px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(124,58,237,.1),rgba(0,194,184,.06))">
+      <div style="font-family:'Bebas Neue';font-size:22px;letter-spacing:2px;background:linear-gradient(90deg,var(--purple-light),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px">API KEY REQUIRED</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.6">Enter your Anthropic API key to enable AI booth briefings. It's saved locally on this device only — never stored in the code.</div>
+    </div>
+    <div style="padding:24px 28px;">
+      <div style="font-family:'Bebas Neue';font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px">ANTHROPIC API KEY</div>
+      <input id="apiKeyInput" type="password" placeholder="sk-ant-..." style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:7px;font-family:'Sora';font-size:13px;outline:none;margin-bottom:8px;" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'">
+      <div id="apiKeyError" style="display:none;font-size:11px;color:#f87171;margin-bottom:10px">⚠️ Key must start with <code>sk-ant-</code></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:20px">Get your key at <a href="https://console.anthropic.com" target="_blank" style="color:var(--teal)">console.anthropic.com</a> → API Keys</div>
+      <button onclick="saveApiKey()" style="width:100%;background:linear-gradient(135deg,var(--purple),var(--teal));border:none;color:#fff;font-family:'Sora';font-size:13px;font-weight:700;padding:12px;border-radius:7px;cursor:pointer;letter-spacing:.5px">Save & Continue</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
